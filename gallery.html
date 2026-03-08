@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>المعرض التفاعلي 📸 - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.filter-bar {
+			background: var(--light);
+			padding: 2rem;
+			border-radius: var(--radius);
+			margin-bottom: 2rem;
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1rem;
+			align-items: center;
+		}
+		
+		.filter-group {
+			display: flex;
+			gap: 0.5rem;
+			flex-wrap: wrap;
+		}
+		
+		.filter-btn {
+			padding: 10px 20px;
+			border: 2px solid var(--border);
+			background: white;
+			border-radius: 20px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			font-family: 'Tajawal', sans-serif;
+			font-weight: 600;
+		}
+		
+		.filter-btn.active {
+			background: var(--primary);
+			color: white;
+			border-color: var(--primary);
+		}
+		
+		.filter-btn:hover {
+			border-color: var(--primary);
+		}
+		
+		.gallery-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+			gap: 2rem;
+			margin: 3rem 0;
+		}
+		
+		@media (max-width: 768px) {
+			.gallery-grid {
+				grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+				gap: 1rem;
+			}
+		}
+		
+		.gallery-item {
+			position: relative;
+			overflow: hidden;
+			border-radius: var(--radius);
+			cursor: pointer;
+			transition: transform 0.3s ease;
+		}
+		
+		.gallery-item:hover {
+			transform: scale(1.05);
+		}
+		
+		.gallery-image {
+			width: 100%;
+			aspect-ratio: 1;
+			object-fit: cover;
+			display: block;
+		}
+		
+		.gallery-overlay {
+			position: absolute;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.6);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			opacity: 0;
+			transition: opacity 0.3s ease;
+			gap: 1rem;
+		}
+		
+		.gallery-item:hover .gallery-overlay {
+			opacity: 1;
+		}
+		
+		.gallery-btn {
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			background: var(--primary);
+			color: white;
+			border: none;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.5rem;
+			transition: all 0.3s ease;
+		}
+		
+		.gallery-btn:hover {
+			background: #ff5252;
+			transform: scale(1.1);
+		}
+		
+		/* Lightbox */
+		.lightbox {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.95);
+			z-index: 1000;
+			align-items: center;
+			justify-content: center;
+			animation: fadeIn 0.3s ease;
+		}
+		
+		.lightbox.active {
+			display: flex;
+		}
+		
+		.lightbox-content {
+			position: relative;
+			max-width: 90vw;
+			max-height: 90vh;
+		}
+		
+		.lightbox-image {
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+		}
+		
+		.lightbox-info {
+			background: white;
+			padding: 1.5rem;
+			color: var(--dark);
+		}
+		
+		.lightbox-title {
+			font-size: 1.3rem;
+			font-weight: 700;
+			margin-bottom: 0.5rem;
+		}
+		
+		.lightbox-details {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+			gap: 1rem;
+			margin: 1rem 0;
+		}
+		
+		.detail-item {
+			display: flex;
+			flex-direction: column;
+		}
+		
+		.detail-label {
+			color: #999;
+			font-size: 0.85rem;
+			font-weight: 600;
+		}
+		
+		.detail-value {
+			color: var(--dark);
+			font-weight: 700;
+			margin-top: 0.3rem;
+		}
+		
+		.lightbox-actions {
+			display: flex;
+			gap: 1rem;
+			margin-top: 1rem;
+		}
+		
+		.action-btn {
+			flex: 1;
+			padding: 10px 15px;
+			border: none;
+			border-radius: 6px;
+			background: var(--primary);
+			color: white;
+			cursor: pointer;
+			font-weight: 600;
+			transition: all 0.3s ease;
+		}
+		
+		.action-btn:hover {
+			background: #ff5252;
+		}
+		
+		.lightbox-nav {
+			position: absolute;
+			top: 50%;
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			pointer-events: none;
+		}
+		
+		.nav-btn {
+			width: 50px;
+			height: 50px;
+			background: rgba(255, 107, 107, 0.8);
+			color: white;
+			border: none;
+			border-radius: 50%;
+			cursor: pointer;
+			font-size: 1.5rem;
+			pointer-events: all;
+			transition: all 0.3s ease;
+		}
+		
+		.nav-btn:hover {
+			background: var(--primary);
+		}
+		
+		.close-btn {
+			position: absolute;
+			top: -50px;
+			left: 0;
+			width: 40px;
+			height: 40px;
+			background: var(--primary);
+			color: white;
+			border: none;
+			border-radius: 50%;
+			cursor: pointer;
+			font-size: 1.3rem;
+			transition: all 0.3s ease;
+		}
+		
+		.close-btn:hover {
+			background: #ff5252;
+		}
+		
+		.stats {
+			background: var(--light);
+			padding: 2rem;
+			border-radius: var(--radius);
+			margin-top: 3rem;
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 2rem;
+		}
+		
+		.stat-card {
+			text-align: center;
+		}
+		
+		.stat-number {
+			font-size: 2rem;
+			font-weight: 700;
+			color: var(--primary);
+		}
+		
+		.stat-label {
+			color: #666;
+			margin-top: 0.5rem;
+		}
+		
+		.rating-section {
+			background: white;
+			padding: 1.5rem;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			margin-top: 1rem;
+		}
+		
+		.stars {
+			display: flex;
+			gap: 0.25rem;
+			font-size: 1.3rem;
+		}
+		
+		.star {
+			cursor: pointer;
+			color: #ddd;
+			transition: color 0.2s;
+		}
+		
+		.star.active {
+			color: #ffc107;
+		}
+		
+		.star:hover,
+		.star.hover {
+			color: #ffc107;
+		}
+		
+		.comment-field {
+			width: 100%;
+			padding: 12px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			font-family: 'Tajawal', sans-serif;
+			margin-top: 1rem;
+			resize: vertical;
+			min-height: 80px;
+		}
+		
+		.comment-btn {
+			margin-top: 1rem;
+			padding: 12px 30px;
+			background: var(--primary);
+			color: white;
+			border: none;
+			border-radius: 6px;
+			cursor: pointer;
+			font-weight: 600;
+		}
+		
+		.comment-btn:hover {
+			background: #ff5252;
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>📸 معرضنا الفوتوغرافي</h1>
+					<p>شاهد لحظات جميلة من أوقات الكلاب معنا.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<!-- شريط التصفية -->
+			<div class="filter-bar">
+				<span style="font-weight: 600;">🔍 التصفية حسب:</span>
+				<div class="filter-group">
+					<button class="filter-btn active" data-filter="all">الكل</button>
+					<button class="filter-btn" data-filter="play">🎾 اللعب</button>
+					<button class="filter-btn" data-filter="grooming">✂️ الحلاقة</button>
+					<button class="filter-btn" data-filter="swimming">🏊 السباحة</button>
+					<button class="filter-btn" data-filter="training">🎓 التدريب</button>
+					<button class="filter-btn" data-filter="rest">😴 الراحة</button>
+				</div>
+			</div>
+
+			<!-- شبكة الصور -->
+			<div class="gallery-grid" id="gallery">
+				<!-- الصور ستُضاف بواسطة JavaScript -->
+			</div>
+
+			<!-- الإحصائيات -->
+			<div class="stats">
+				<div class="stat-card">
+					<div class="stat-number" id="totalPhotos">42</div>
+					<div class="stat-label">صورة في المعرض</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-number" id="totalDogs">18</div>
+					<div class="stat-label">كلب في الصور</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-number" id="avgRating">4.8</div>
+					<div class="stat-label">متوسط التقييم</div>
+				</div>
+				<div class="stat-card">
+					<div class="stat-number" id="totalShares">156</div>
+					<div class="stat-label">مشاركة على وسائل التواصل</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- Lightbox -->
+	<div class="lightbox" id="lightbox">
+		<div class="lightbox-content">
+			<button class="close-btn" onclick="closeLightbox()">✕</button>
+			<div class="lightbox-nav">
+				<button class="nav-btn" onclick="previousImage()">❮</button>
+				<button class="nav-btn" onclick="nextImage()">❯</button>
+			</div>
+			<img class="lightbox-image" id="lightboxImage" src="" alt="">
+			<div class="lightbox-info">
+				<div class="lightbox-title" id="lightboxTitle"></div>
+				<div class="lightbox-details">
+					<div class="detail-item">
+						<span class="detail-label">التاريخ</span>
+						<span class="detail-value" id="lightboxDate"></span>
+					</div>
+					<div class="detail-item">
+						<span class="detail-label">النشاط</span>
+						<span class="detail-value" id="lightboxActivity"></span>
+					</div>
+					<div class="detail-item">
+						<span class="detail-label">عدد الكلاب</span>
+						<span class="detail-value" id="lightboxDogCount"></span>
+					</div>
+					<div class="detail-item">
+						<span class="detail-label">المصور</span>
+						<span class="detail-value" id="lightboxPhotographer"></span>
+					</div>
+				</div>
+				
+				<!-- التقييم والتعليقات -->
+				<div class="rating-section">
+					<div style="font-weight: 600; margin-bottom: 0.5rem;">⭐ قيّم هذه الصورة</div>
+					<div class="stars" id="ratingStars"></div>
+					<textarea class="comment-field" id="commentField" placeholder="اكتب تعليقاً..."></textarea>
+					<button class="comment-btn" onclick="saveComment()">💬 إرسال التعليق</button>
+				</div>
+
+				<!-- أزرار المشاركة -->
+				<div class="lightbox-actions">
+					<button class="action-btn" onclick="share('facebook')">📱 Facebook</button>
+					<button class="action-btn" onclick="share('twitter')">𝕏 Twitter</button>
+					<button class="action-btn" onclick="share('whatsapp')">💬 WhatsApp</button>
+					<button class="action-btn" onclick="downloadImage()">⬇️ تحميل</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>متخصصون في رعاية الكلاب الشاملة.</p>
+			</div>
+			<div>
+				<h4>🔗 الروابط</h4>
+				<ul>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل</h4>
+				<ul>
+					<li>☎️ +966-XX-XXXX-XXXX</li>
+					<li>📧 info@lovinghomes.sa</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		// بيانات الصور
+		const images = [
+			{ id: 1, title: 'ماكس يلعب في الحديقة', category: 'play', date: '2024-01-15', activity: '🎾 اللعب', dogs: 3, photographer: 'خالد محمد', image_url: 'assets/img/max-playing-garden.jpg' },
+			{ id: 2, title: 'بيلا بعد جلسة الحلاقة', category: 'grooming', date: '2024-01-14', activity: '✂️ الحلاقة', dogs: 1, photographer: 'فاطمة علي', image_url: 'assets/img/bella-grooming.jpg' },
+			{ id: 3, title: 'الكلاب تسبح بسعادة', category: 'swimming', date: '2024-01-13', activity: '🏊 السباحة', dogs: 5, photographer: 'أحمد حسين', image_url: 'assets/img/dogs-swimming.jpg' },
+			{ id: 4, title: 'جلسة التدريب الصباحية', category: 'training', date: '2024-01-12', activity: '🎓 التدريب', dogs: 2, photographer: 'سارة قاسم', image_url: 'https://www.trupanion.com/images/trupanionwebsitelibraries/bg/dog-agility-tunnel.jpg?sfvrsn=9a589891_7' },
+			{ id: 5, title: 'الكلاب تأخذ قيلولة', category: 'rest', date: '2024-01-11', activity: '😴 الراحة', dogs: 4, photographer: 'خالد محمد', image_url: 'assets/img/dogs-nap-shutterstock.jpg' },
+			{ id: 6, title: 'لعبة جماعية ممتعة', category: 'play', date: '2024-01-10', activity: '🎾 اللعب', dogs: 6, photographer: 'فاطمة علي', image_url: 'assets/img/group-play-fun.jpg' },
+			{ id: 7, title: 'حمام بخار طبيعي', category: 'grooming', date: '2024-01-09', activity: '✂️ الحلاقة', dogs: 2, photographer: 'أحمد حسين', image_url: 'assets/img/steam-bath.png' },
+			{ id: 8, title: 'سباق سريع', category: 'play', date: '2024-01-08', activity: '🎾 اللعب', dogs: 3, photographer: 'سارة قاسم', image_url: 'assets/img/fast-race.jpg' },
+			{ id: 9, title: 'وقت الراحة الهادئ', category: 'rest', date: '2024-01-07', activity: '😴 الراحة', dogs: 3, photographer: 'خالد محمد', image_url: 'assets/img/dogs-nap.jpg' },
+			{ id: 10, title: 'تدريب على الطاعة', category: 'training', date: '2024-01-06', activity: '🎓 التدريب', dogs: 1, photographer: 'فاطمة علي', image_url: 'assets/img/obedience-training.png' },
+			{ id: 11, title: 'سباحة بيلا الجميلة', category: 'swimming', date: '2024-01-05', activity: '🏊 السباحة', dogs: 1, photographer: 'أحمد حسين', image_url: 'assets/img/bella-swim2.jpg' },
+			{ id: 12, title: 'جلسة حلاقة احترافية', category: 'grooming', date: '2024-01-04', activity: '✂️ الحلاقة', dogs: 3, photographer: 'سارة قاسم', image_url: 'assets/img/professional-grooming.jpg' },
+		];
+
+		let currentIndex = 0;
+		let filteredImages = [...images];
+
+		// إنشاء نجوم التقييم
+		function createStars() {
+			const container = document.getElementById('ratingStars');
+			container.innerHTML = '';
+			for(let i = 1; i <= 5; i++) {
+				const star = document.createElement('span');
+				star.className = 'star';
+				star.textContent = '⭐';
+				star.dataset.value = i;
+				star.addEventListener('click', () => setRating(i));
+				star.addEventListener('mouseover', () => hoverRating(i));
+				container.appendChild(star);
+			}
+		}
+
+		function setRating(value) {
+			document.querySelectorAll('#ratingStars .star').forEach((s, i) => {
+				s.classList.toggle('active', i < value);
+			});
+		}
+
+		function hoverRating(value) {
+			document.querySelectorAll('#ratingStars .star').forEach((s, i) => {
+				s.classList.toggle('hover', i < value);
+			});
+		}
+
+		// عرض الصور
+		function renderGallery() {
+			const gallery = document.getElementById('gallery');
+			gallery.innerHTML = '';
+			filteredImages.forEach((img, idx) => {
+				const item = document.createElement('div');
+				item.className = 'gallery-item';
+				// إذا كانت هناك صورة حقيقية، استخدمها؛ وإلا استخدم placeholder
+				const imageUrl = img.image_url ? img.image_url : `https://via.placeholder.com/800x800?text=${encodeURIComponent(img.title)}`;
+				item.innerHTML = `
+					<img src="${imageUrl}" alt="${img.title}" class="gallery-image">
+					<div class="gallery-overlay">
+						<button class="gallery-btn" title="عرض الصورة" onclick="openLightbox(${idx})">🔍</button>
+						<button class="gallery-btn" title="مشاركة" onclick="shareImage(${idx})">📤</button>
+					</div>
+				`;
+				gallery.appendChild(item);
+			});
+		}
+
+		// Lightbox
+		function openLightbox(index) {
+			currentIndex = index;
+			const img = filteredImages[index];
+			document.getElementById('lightbox').classList.add('active');
+			// استخدم الصورة الحقيقية إن وجدت، وإلا استخدم placeholder
+			document.getElementById('lightboxImage').src = img.image_url ? img.image_url : `https://via.placeholder.com/800x800?text=${encodeURIComponent(img.title)}`;
+			document.getElementById('lightboxTitle').textContent = img.title;
+			document.getElementById('lightboxDate').textContent = img.date;
+			document.getElementById('lightboxActivity').textContent = img.activity;
+			document.getElementById('lightboxDogCount').textContent = img.dogs + ' كلب';
+			document.getElementById('lightboxPhotographer').textContent = img.photographer;
+			createStars();
+		}
+
+		function closeLightbox() {
+			document.getElementById('lightbox').classList.remove('active');
+		}
+
+		function nextImage() {
+			currentIndex = (currentIndex + 1) % filteredImages.length;
+			openLightbox(currentIndex);
+		}
+
+		function previousImage() {
+			currentIndex = (currentIndex - 1 + filteredImages.length) % filteredImages.length;
+			openLightbox(currentIndex);
+		}
+
+		// مشاركة وتحميل
+		function share(platform) {
+			const img = filteredImages[currentIndex];
+			alert(`✓ تم المشاركة على ${platform}!`);
+		}
+
+		function shareImage(idx) {
+			const img = filteredImages[idx];
+			share('social media');
+		}
+
+		function downloadImage() {
+			const img = filteredImages[currentIndex];
+			alert(`✓ تم تحميل ${img.title}`);
+		}
+
+		function saveComment() {
+			const comment = document.getElementById('commentField').value;
+			if(comment) {
+				alert('✓ شكراً لتعليقك!');
+				document.getElementById('commentField').value = '';
+			}
+		}
+
+		// التصفية
+		document.querySelectorAll('.filter-btn').forEach(btn => {
+			btn.addEventListener('click', function() {
+				document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+				this.classList.add('active');
+				const filter = this.dataset.filter;
+				filteredImages = filter === 'all' ? [...images] : images.filter(img => img.category === filter);
+				renderGallery();
+			});
+		});
+
+		// إغلاق Lightbox بالضغط على خارجه
+		document.getElementById('lightbox').addEventListener('click', function(e) {
+			if(e.target === this) closeLightbox();
+		});
+
+		// إغلاق Lightbox بمفتاح Escape
+		document.addEventListener('keydown', function(e) {
+			if(e.key === 'Escape') closeLightbox();
+			if(e.key === 'ArrowRight') nextImage();
+			if(e.key === 'ArrowLeft') previousImage();
+		});
+
+		// تهيئة الصفحة
+		renderGallery();
+
+		(function(){
+			const btn = document.querySelector('.nav-toggle');
+			const nav = document.getElementById('main-nav');
+			if(btn) {
+				btn.addEventListener('click', ()=>{
+					const expanded = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', String(!expanded));
+					nav.classList.toggle('active');
+				});
+			}
+		})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

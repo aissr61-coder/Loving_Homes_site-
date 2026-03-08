@@ -1,0 +1,192 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>خدماتنا 🐾 - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.service-card {
+			background: white;
+			border-radius: 12px;
+			box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+			padding: 2rem;
+			margin-bottom: 2rem;
+			transition: all 0.3s ease;
+		}
+		.service-card:hover {
+			box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+			transform: translateY(-3px);
+		}
+		.service-card h2 {
+			color: var(--primary);
+		}
+		.service-list {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+		@media (min-width:768px) {
+			.service-list { grid-template-columns: 1fr 1fr; }
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main class="container">
+		<h1>خدماتنا الشاملة</h1>
+			<p class="lead">نقدّم مجموعة متكاملة من الخدمات المتخصصة لضمان راحة البال الكاملة لمالك الحيوان الأليف وصحة وسعادة كلبك. فريقنا المحترف يعمل بكل إتقان ومسؤولية.</p>
+			<ul style="list-style:none; padding:0; margin:1rem 0;">
+				<li>🏨 إقامة طويلة وقصيرة</li>
+				<li>💇 تجميل وعناية</li>
+				<li>🎯 برامج نشاط مخصصة</li>
+				<li>⏰ رعاية بيطرية 24/7</li>
+				<li>🚗 خدمة توصيل آمنة</li>
+			</ul>
+
+		<section class="service-list">
+			<div class="service-card">
+				<article class="service">
+					<h2>إقامة طويلة وقصيرة</h2>
+					<p>غرف إقامَة مصمَّمة براحة الكلب: أرضيات مقاومة للانزلاق، تدفئة/تبريد متكامل، فرش قابل للتنظيف، وخيارات فردية للوجبات. نوفّر مُراقبة دورية وتحقق يومي لضمان راحة الحيوان.</p>
+					<ul>
+						<li>تفقد صحي يومي وتسجيل الحالة</li>
+						<li>إمكانية تخصيص نظام الغذاء والحساسية</li>
+						<li>تقارير يومية مرفقة بالصور عند الطلب</li>
+					</ul>
+				</article>
+			</div>
+
+			<div class="service-card">
+				<article class="service">
+					<h2>📇 خدمات التجميل والعناية</h2>
+					<p>خدمة تجميل احترافية تشمل غسيل آمن متخصص, تقليم أظافر دقيق, وتنظيف آذن متقدم مع منتجات طبيعية مختارة لكل نوع فراء.</p>
+					<ul>
+						<li>✓ فحص شامل قبل وبعد كل خدمة</li>
+						<li>✓ منتجات لطيفة وآمنة من الحساسية</li>
+						<li>✓ متابعة حالة الجلد والفرو</li>
+					</ul>
+				</article>
+			</div>
+
+			<div class="service-card">
+				<article class="service">
+					<h2>برامج النشاط اليومية</h2>
+					<p>برامجنا تُقسم حسب مستوى الطاقة والعمر والسلوك: نشاط خفيف، متوسط أو عالي. يتضمن كل برنامج جداول زمنية، أهداف يومية وتقارير أداء.</p>
+					<ul>
+						<li>أنشطة مهنية تحت إشراف مدرّبين معتمدين</li>
+						<li>تمارين إجتماعية للكلاب مع تقييم تطور السلوك</li>
+						<li>خطة نشاط مخصصة لكل إقامة طويلة</li>
+					</ul>
+				</article>
+			</div>
+
+			<div class="service-card">
+				<article class="service">
+					<h2>⏰ مراقبة ورعاية بيطرية متقدمة</h2>
+					<p>تعاوننا مع أطباء بيطريين متخصصين يوفر استجابة سريعة لأي حالة طارئة, وفحوصات دورية وتحديثات طبية مع سجل إلكتروني كامل لكل حيوان.</p>
+					<ul>
+						<li>✓ سجلات طبية رقمية محدثة باستمرار</li>
+						<li>✓ خط اطصال طارئ فوري ومتابعة دقيقة</li>
+						<li>✓ تقييم طبي قبل وبعد كل إقامة</li>
+					</ul>
+				</article>
+			</div>
+		</section>
+
+		<div class="service-card">
+			<article class="service">
+				<h2>🚘 خدمة التوصيل الآمنة والمريحة</h2>
+				<p>أسطول مركبات مكيّفة وآمنة مع موظفين مدرّبين على التعامل اللطيف والآمن. نضمن وصول حيوانك بأمان وراحة تامة من وإلى منزلك.</p>
+				<ul>
+					<li>✓ سيارات معقمة مع أمان الحيوانات</li>
+					<li>✓ موظفون مدربون على التعامل الحساس</li>
+					<li>✓ خدمة متاحة داخل وخارج المدينة</li>
+				</ul>
+			</article>
+		</div>
+
+		<section style="text-align: center; margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, var(--primary) 0%, rgba(255, 107, 107, 0.1) 100%); border-radius: 12px;">
+			<h2 style="color: var(--primary);">🏢 شعر بالحاور لمرافقنا الفاخرة</h2>
+			<p style="font-size: 1.1rem; color: var(--dark); margin: 1rem 0;">
+اكتشف البيئة المجهزة بأحدث المعدات والآمانة التي أعددناها لكل حيوان أليف</p>
+			<a href="facilities.html" style="display: inline-block; padding: 1rem 2rem; background: var(--primary); color: white; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.3s ease; margin-top: 1rem;">👉 زيارة صفحة المرافق</a>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div><strong>لوفينغ هومز</strong></div>
+			<nav aria-label="روابط سريعة"><ul><li><a href="index.html">الرئيسية</a></li></ul></nav>
+		</div>
+	</footer>
+
+	<script src="js/scripts.js"></script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		(function(){const btn=document.querySelector('.nav-toggle');const nav=document.getElementById('main-nav');btn.addEventListener('click', ()=>{const e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!e));nav.classList.toggle('open');});})();
+
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

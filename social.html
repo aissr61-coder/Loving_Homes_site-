@@ -1,0 +1,500 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>تابعنا على وسائل التواصل 📱 - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.social-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			gap: 2rem;
+			margin: 3rem 0;
+		}
+		
+		.social-card {
+			background: white;
+			border: 2px solid var(--border);
+			border-radius: var(--radius);
+			padding: 2rem;
+			text-align: center;
+			transition: all 0.3s ease;
+			cursor: pointer;
+		}
+		
+		.social-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+			border-color: var(--primary);
+		}
+		
+		.social-icon {
+			font-size: 3rem;
+			margin-bottom: 1rem;
+		}
+		
+		.social-name {
+			font-size: 1.3rem;
+			font-weight: 700;
+			color: var(--dark);
+			margin-bottom: 0.5rem;
+		}
+		
+		.social-handle {
+			color: var(--primary);
+			font-weight: 600;
+			margin-bottom: 1rem;
+		}
+		
+		.social-stats {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+			margin: 1.5rem 0;
+			padding: 1rem 0;
+			border-top: 1px solid var(--border);
+			border-bottom: 1px solid var(--border);
+		}
+		
+		.stat {
+			text-align: center;
+		}
+		
+		.stat-number {
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: var(--primary);
+		}
+		
+		.stat-label {
+			color: #666;
+			font-size: 0.85rem;
+		}
+		
+		.social-btn {
+			padding: 12px 30px;
+			background: var(--primary);
+			color: white;
+			border: none;
+			border-radius: 6px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: all 0.3s ease;
+			width: 100%;
+		}
+		
+		.social-btn:hover {
+			background: #ff5252;
+			transform: translateY(-2px);
+		}
+		
+		.feed-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: 1.5rem;
+			margin-top: 2rem;
+		}
+		
+		.feed-item {
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			background-size: cover;
+			background-position: center;
+			border-radius: var(--radius);
+			overflow: hidden;
+			aspect-ratio: 1;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 2rem;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+		
+		.feed-item:hover {
+			transform: scale(1.05);
+		}
+		
+		.hashtag-cloud {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 1rem;
+			margin: 2rem 0;
+		}
+		
+		.hashtag {
+			background: var(--light);
+			padding: 10px 20px;
+			border-radius: 20px;
+			border: 1px solid var(--border);
+			color: var(--primary);
+			font-weight: 600;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+		
+		.hashtag:hover {
+			background: var(--primary);
+			color: white;
+			border-color: var(--primary);
+		}
+		
+		.follow-section {
+			background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+			color: white;
+			padding: 3rem;
+			border-radius: var(--radius);
+			text-align: center;
+			margin: 3rem 0;
+		}
+		
+		.follow-section h2 {
+			color: white;
+			margin-bottom: 1rem;
+		}
+		
+		.follow-section p {
+			margin-bottom: 1.5rem;
+			opacity: 0.9;
+		}
+		
+		.social-buttons-inline {
+			display: flex;
+			gap: 1rem;
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+		
+		.social-btn-icon {
+			width: 60px;
+			height: 60px;
+			border-radius: 50%;
+			background: white;
+			color: var(--primary);
+			border: none;
+			cursor: pointer;
+			font-size: 1.5rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.3s ease;
+		}
+		
+		.social-btn-icon:hover {
+			transform: scale(1.2);
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>📱 تابعنا على وسائل التواصل</h1>
+					<p>كن على اتصال مع عائلة لوفينغ هومز واستمتع بلحظات كلابك اليومية.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<h2 style="text-align: center; margin-bottom: 2rem;">🌐 تابعنا الآن</h2>
+			
+			<div class="social-grid">
+				<!-- Instagram -->
+				<div class="social-card">
+				<img src="assets/img/instagram-icon.png" alt="Instagram" style="width: 120px; height: 120px; margin-bottom: 1rem; border-radius: 8px; object-fit: contain;">
+					<div class="social-name">Instagram</div>
+					<div class="social-handle">@lovinghomes.sa</div>
+					<div class="social-stats">
+						<div class="stat">
+							<div class="stat-number">12.5K</div>
+							<div class="stat-label">متابع</div>
+						</div>
+						<div class="stat">
+							<div class="stat-number">2.3K</div>
+							<div class="stat-label">منشور</div>
+						</div>
+					</div>
+					<p>شارك كلبك في مسابقاتنا الأسبوعية واربح جوائز مذهلة!</p>
+					<button class="social-btn" onclick="followSocial('instagram')">تابعنا على إنستجرام →</button>
+				</div>
+
+				<!-- Facebook -->
+				<div class="social-card">
+				<img src="assets/img/facebook-icon.jpg" alt="Facebook" style="width: 120px; height: 120px; margin-bottom: 1rem; border-radius: 8px; object-fit: contain;">
+					<div class="social-name">Facebook</div>
+					<div class="social-handle">Loving Homes Pet Care</div>
+					<div class="social-stats">
+						<div class="stat">
+							<div class="stat-number">18.9K</div>
+							<div class="stat-label">معجب</div>
+						</div>
+						<div class="stat">
+							<div class="stat-number">890</div>
+							<div class="stat-label">مشاركة</div>
+						</div>
+					</div>
+					<p>احصل على نصائح العناية بالكلاب والعروض الحصرية.</p>
+					<button class="social-btn" onclick="followSocial('facebook')">تابعنا على فييس بوك →</button>
+				</div>
+
+				<!-- TikTok -->
+				<div class="social-card">
+				<img src="assets/img/tiktok-icon.png" alt="TikTok" style="width: 120px; height: 120px; margin-bottom: 1rem; border-radius: 8px; object-fit: contain;">
+					<div class="social-name">TikTok</div>
+					<div class="social-handle">@lovinghomes_sa</div>
+					<div class="social-stats">
+						<div class="stat">
+							<div class="stat-number">45K</div>
+							<div class="stat-label">متابع</div>
+						</div>
+						<div class="stat">
+							<div class="stat-number">520K</div>
+							<div class="stat-label">مشاهدة</div>
+						</div>
+					</div>
+					<p>فيديوهات مرحة وطريفة من حياة الكلاب اليومية!</p>
+					<button class="social-btn" onclick="followSocial('tiktok')">تابعنا على تيك توك →</button>
+				</div>
+
+				<!-- YouTube -->
+				<div class="social-card">
+				<img src="assets/img/youtube-icon.jpg" alt="YouTube" style="width: 120px; height: 120px; margin-bottom: 1rem; border-radius: 8px; object-fit: contain;">
+					<div class="social-name">YouTube</div>
+					<div class="social-handle">Loving Homes Channel</div>
+					<div class="social-stats">
+						<div class="stat">
+							<div class="stat-number">8.2K</div>
+							<div class="stat-label">مشترك</div>
+						</div>
+						<div class="stat">
+							<div class="stat-number">240</div>
+							<div class="stat-label">فيديو</div>
+						</div>
+					</div>
+					<p>محتوى تعليمي شامل عن تدريب وتربية الكلاب.</p>
+					<button class="social-btn" onclick="followSocial('youtube')">اشترك بقناتنا →</button>
+				</div>
+
+				<!-- Twitter/X -->
+				<div class="social-card">
+					<div class="social-icon">𝕏</div>
+					<div class="social-name">Twitter / X</div>
+					<div class="social-handle">@LovinghomesSA</div>
+					<div class="social-stats">
+						<div class="stat">
+							<div class="stat-number">5.1K</div>
+							<div class="stat-label">متابع</div>
+						</div>
+						<div class="stat">
+							<div class="stat-number">1.2K</div>
+							<div class="stat-label">تغريدة</div>
+						</div>
+					</div>
+					<p>آخر الأخبار والعروض الخاصة والتحديثات اليومية.</p>
+					<button class="social-btn" onclick="followSocial('twitter')">تابعنا على تويتر →</button>
+				</div>
+
+				<!-- WhatsApp -->
+				<div class="social-card">
+				<img src="assets/img/whatsapp-icon.png" alt="WhatsApp" style="width: 120px; height: 120px; margin-bottom: 1rem; border-radius: 8px; object-fit: contain;">
+					<div class="social-name">WhatsApp</div>
+					<div class="social-handle">+966-XX-XXXX-XXXX</div>
+					<div class="social-stats">
+						<div class="stat">
+							<div class="stat-number">24/7</div>
+							<div class="stat-label">متاح</div>
+						</div>
+						<div class="stat">
+							<div class="stat-number">&lt;5 دقائق</div>
+							<div class="stat-label">رد سريع</div>
+						</div>
+					</div>
+					<p>تحدث معنا مباشرة للاستفسارات والحجوزات الفورية.</p>
+					<button class="social-btn" onclick="followSocial('whatsapp')">راسلنا على واتس →</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Follow Section -->
+		<div class="follow-section">
+			<h2>💝 انضم إلى عائلتنا الكبيرة</h2>
+			<p>تابعنا على جميع وسائل التواصل الاجتماعي للحصول على محتوى حصري ومسابقات مثيرة وعروض خاصة!</p>
+			<div class="social-buttons-inline">
+				<button class="social-btn-icon" title="إنستجرام" onclick="followSocial('instagram')">📷</button>
+				<button class="social-btn-icon" title="فيسبوك" onclick="followSocial('facebook')">👥</button>
+				<button class="social-btn-icon" title="تيك توك" onclick="followSocial('tiktok')">🎥</button>
+				<button class="social-btn-icon" title="يوتيوب" onclick="followSocial('youtube')">📹</button>
+				<button class="social-btn-icon" title="تويتر" onclick="followSocial('twitter')">𝕏</button>
+				<button class="social-btn-icon" title="واتس" onclick="followSocial('whatsapp')">💬</button>
+			</div>
+		</div>
+
+		<!-- Hashtags -->
+		<section class="container" style="padding: 4rem 0;">
+			<h2>🏷️ استخدم هاشتاجاتنا</h2>
+			<p style="text-align: center; color: #666; margin-bottom: 1.5rem;">شارك صوراً لكلبك مع هاشتاجاتنا وقد تظهر صورتك على حساباتنا الرسمية!</p>
+			<div class="hashtag-cloud">
+				<div class="hashtag" onclick="copyHashtag('#LovinghomesKSA')">#LovinghomesKSA</div>
+				<div class="hashtag" onclick="copyHashtag('#كلابي_في_لوفينغ')">#كلابي_في_لوفينغ</div>
+				<div class="hashtag" onclick="copyHashtag('#رعاية_احترافية')">#رعاية_احترافية</div>
+				<div class="hashtag" onclick="copyHashtag('#حب_الكلاب')">#حب_الكلاب</div>
+				<div class="hashtag" onclick="copyHashtag('#أفضل_رعاية')">#أفضل_رعاية</div>
+				<div class="hashtag" onclick="copyHashtag('#يوم_سعيد_مع_كلبي')">#يوم_سعيد_مع_كلبي</div>
+				<div class="hashtag" onclick="copyHashtag('#لحظات_طريفة')">#لحظات_طريفة</div>
+				<div class="hashtag" onclick="copyHashtag('#صحة_الكلب')">#صحة_الكلب</div>
+			</div>
+		</section>
+
+		<!-- Instagram Feed Simulation -->
+		<section class="container" style="padding: 4rem 0;">
+			<h2>📸 آخر منشوراتنا على إنستجرام</h2>
+			<div class="feed-grid">
+				<div class="feed-item" style="background-image: url('assets/img/post1-dogs-laugh.jpg'); color: transparent;">📷 منشور 1</div>
+			<div class="feed-item" style="background-image: url('https://static.vecteezy.com/system/resources/previews/070/417/562/non_2x/close-up-portrait-of-a-cool-dog-wearing-glasses-and-a-red-hoodie-looking-directly-into-the-camera-with-a-confident-and-stylish-expression-photo.jpg'); color: transparent;">📸 منشور 2</div>
+				<div class="feed-item" style="padding: 0; background: #000; border-radius: var(--radius); overflow: hidden;">
+					<video width="100%" height="100%" style="width: 100%; height: 100%; object-fit: cover;" controls>
+						<source src="assets/video/feed-video1.mp4" type="video/mp4">
+						Your browser does not support the video tag.
+					</video>
+				</div>
+			<div class="feed-item" style="background-image: url('assets/img/post3-bulldog-smile.jpg'); color: transparent;">📷 منشور 3</div>
+				<div class="feed-item" style="background-image: url('assets/img/feed-play.jpg'); color: transparent;">🎾 لعب</div>
+				<div class="feed-item" style="background-image: url('assets/img/feed-grooming.jpg'); color: transparent;">✂️ حلاقة</div>
+				<div class="feed-item" style="background-image: url('assets/img/feed-swimming.jpg'); color: transparent;">🏊 سباحة</div>
+				<div class="feed-item" style="background-image: url('assets/img/feed-rest.jpg'); color: transparent;">😴 راحة</div>
+				<div class="feed-item" style="background-image: url('assets/img/feed-training.jpg'); color: transparent;">🎓 تدريب</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>متخصصون في رعاية الكلاب الشاملة.</p>
+			</div>
+			<div>
+				<h4>🔗 الروابط</h4>
+				<ul>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل</h4>
+				<ul>
+					<li>☎️ +966-XX-XXXX-XXXX</li>
+					<li>📧 info@lovinghomes.sa</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		function followSocial(platform) {
+			const urls = {
+				instagram: 'https://instagram.com/lovinghomes.sa',
+				facebook: 'https://facebook.com/lovinghomescare',
+				tiktok: 'https://tiktok.com/@lovinghomes_sa',
+				youtube: 'https://youtube.com/@lovinghomeschannel',
+				twitter: 'https://twitter.com/LovinghomesSA',
+				whatsapp: 'https://wa.me/966xxxxxxxxxxxx'
+			};
+			
+			if(urls[platform]) {
+				window.open(urls[platform], '_blank');
+			}
+			alert(`✓ شكراً لمتابعتك ${platform}!`);
+		}
+		
+		function copyHashtag(hashtag) {
+			navigator.clipboard.writeText(hashtag);
+			alert(`✓ تم نسخ ${hashtag}`);
+		}
+
+		(function(){
+			const btn = document.querySelector('.nav-toggle');
+			const nav = document.getElementById('main-nav');
+			if(btn) {
+				btn.addEventListener('click', ()=>{
+					const expanded = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', String(!expanded));
+					nav.classList.toggle('active');
+				});
+			}
+		})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

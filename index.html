@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>لوفينغ هومز 🐾 - فندق وحضانة للكلاب الفاخرة</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<meta name="description" content="خدمات رعاية احترافية للكلاب: إقامات فاخرة، تمشية يومية، استحمام احترافي، ورعاية بيطرية على مدار الساعة.">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+    <div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+      <div class="font-widget">
+        <button id="font-increase" aria-label="تكبير الخط">+A</button>
+        <button id="font-decrease" aria-label="تصغير الخط">-A</button>
+        <button id="font-reset" aria-label="إعادة الخط">Reset</button>
+      </div>
+    </div>
+    <!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>🏠 مأوى فاخر وآمن لكلبك</h1>
+					<p>نقدم خدمات رعاية شاملة مع فريق بيطري متاح على مدار الساعة، برامج نشاط يومية وحزم مخصصة لراحة وسعادة حيوانك الأليف.</p>
+					<ul style="margin: 1.5rem 0; list-style: none; text-align: right;">
+						<li>✓ مرافق حديثة مع تدفئة وتبريد</li>
+						<li>✓ خدمات بيطرية 24/7</li>
+						<li>✓ برامج أنشطة يومية متنوعة</li>
+						<li>✓ خدمة التوصيل من وإلى المنزل</li>
+					</ul>
+					<p><a class="btn primary" href="packages.html">🎁 اطّلع على الباقات</a> <a class="btn ghost" href="contact.html">📞 اطلب معلومات</a></p>
+				</div>
+				<div class="hero-image" aria-hidden="true">
+					<div class="image-placeholder fade-in float">
+					<img src="assets/img/featured-image.webp" alt="كلب سعيد" style="max-width:100%;height:auto;border-radius:8px;display:block">
+					</div>
+				</div>
+				<h2>✨ خدماتنا المميزة</h2>
+			<div class="grid grid-3">
+				<article class="card">
+					<h3>🏥 رعاية طبية 24/7</h3>
+					<p>فريق بيطري متاح على مدار الساعة مع مراقبة مستمرة وسجلات طبية رقمية وتحديثات يومية لأصحاب الحيوانات. نضمن الرعاية الصحية الشاملة لكل حيوانك.</p>
+				</article>
+				<article class="card">
+					<h3>🏃 مرافق آمنة ومساحات لعب</h3>
+					<p>مراعٍ خارجية آمنة مع أسوار عالية، حظيرة لعب داخلية، مسارات رشاقة وغابات آمنة مللمشي. جميع المساحات مراقبة بعناية لضمان سلامة الحيوان.</p>
+					<p><a class="btn ghost small" href="facilities.html">اطّلع على المرافق</a></p>
+				</article>
+				<article class="card">
+					<h3>💇 خدمات التجميل والنظافة</h3>
+					<p>صالون تجميل احترافي للحلاقة والاستحمام والتنظيف مع خدمات تغذية مخصصة وبرامج صحية متطورة وتقارير مفصلة عن حالة الجلد والفرو.</p>
+				</article>
+				<article class="card">
+					<h3>🚗 خدمة التوصيل المجانية</h3>
+					<p>نوفر خدمة نقل آمنة من وإلى منزلك براحة وسلامة تامة. سيارات معقمة وموظفون مدربون لضمان وصول حيوانك بأمان وراحة.</p>
+				</article>
+				<article class="card">
+					<h3>📸 التحديثات اليومية</h3>
+					<p>تلقي صور وفيديوهات يومية لحيوانك الأليف أثناء إقامته معنا. ابق على تواصل مع أصدقائك الأليف وشاهد حياته السعيدة.</p>
+				</article>
+				<article class="card">
+					<h3>🎯 برامج نشاط مخصصة</h3>
+					<p>برامج يومية مخصصة حسب شخصية واحتياجات كلبك، تتضمن ألعاب، تدريب، ووقت هادئ.</p>
+				</article>
+			</div>
+			<section class="container" style="padding: 4rem 0; background: var(--light);">
+				<h2 style="text-align: center;">💎 باقاتنا المميزة</h2>
+				<div class="grid grid-3" style="margin-bottom: 2rem;">
+					<div class="package highlight">
+						<h4>⭐ الباقة المميزة</h4>
+						<ul>
+							<li>🚶 المشي 4 مرات يومياً</li>
+							<li>🎮 4 أنشطة يومية متنوعة</li>
+							<li>🏡 مساحة عشب خاصة</li>
+							<li>📸 تحديثات يومية بالصور</li>
+							<li>🎁 مكافآت متفق عليها</li>
+							<li>💇 جلسة حلاقة وتنظيف</li>
+						</ul>
+					</div>
+					<div class="package">
+						<h4>🌟 الباقة الكلاسيكية</h4>
+						<ul>
+							<li>🚶 المشي 3 مرات يوميًا</li>
+							<li>🎮 3 أنشطة يومية</li>
+							<li>🏠 حظيرة لعب داخلية</li>
+							<li>😴 منطقة استرخاء هادئة</li>
+							<li>💇 جلسة حلاقة وتنظيف</li>
+						</ul>
+					</div>
+					<div class="package">
+						<h4>☀️ الباقة اليومية</h4>
+						<ul>
+							<li>🚶 المشي مرتين يوميًا</li>
+							<li>🌳 منطقة لعب خارجية</li>
+							<li>🎪 مسار رشاقة وألعاب</li>
+							<li>🥗 وجبات غذائية متوازنة</li>
+							<li>💛 رعاية وإشراف طوال اليوم</li>
+						</ul>
+					</div>
+				</div>
+				<p style="text-align: center; color: #666; margin-bottom: 2rem;">نوفر باقات خاصة للإقامات الطويلة بأسعار مميزة وتخفيفات كبيرة. تواصل معنا لتخطيط الباقة المناسبة لك.</p>
+				<p class="center"><a class="btn primary" href="packages.html">📋 مشاهدة كل التفاصيل</a></p>
+			</section>
+			<p class="lead">شاهد صورًا حقيقية للمرافق وكلابنا السعيدة. اكتشف كيف نوفر بيئة آمنة وممتعة لكل حيوان.</p>
+			<div class="gallery">
+				<div class="gallery-item">
+				<img src="assets/img/luxury-room.jpeg" alt="غرفة الإقامة الفاخرة" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">غرفة الإقامة الفاخرة - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+			<img src="assets/img/outdoor-play-area.jpg" alt="منطقة اللعب الخارجية" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">منطقة اللعب الخارجية - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+				<img src="assets/img/agility-path.jpg" alt="مسار الرشاقة" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">مسار الرشاقة - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+				<img src="assets/img/veterinary-clinic.webp" alt="العيادة البيطرية" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">العيادة البيطرية - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+				<img src="assets/img/bath-cleaning.jpg" alt="منطقة الاستحمام والتنظيف" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">منطقة الاستحمام والتنظيف - الخدمات</span>
+				</div>
+				<div class="gallery-item">
+				<img src="assets/img/forest-paths.webp" alt="مسارات الغابات الآمنة" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">مسارات الغابات الآمنة - الخدمات</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="container demo-section" style="background: var(--light);">
+			<h2>💬 آراء عملائنا</h2>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+				<div class="testimonial">
+					<p>"كنت قلقًا على كلبي لكن فريق لوفينغ هومز أثبت أنهم يستحقون الثقة. حصل على الرعاية الممتازة وعاد سعيدًا وبصحة جيدة!"</p>
+					<p class="testimonial-author">- أحمد محمد</p>
+				</div>
+				<div class="testimonial">
+					<p>"أحب التحديثات اليومية بالصور! رؤية ملي تلعب وتستمتع كل يوم جعلني أشعر براحة البال الكاملة أثناء سفري."</p>
+					<p class="testimonial-author">- فاطمة علي</p>
+				</div>
+				<div class="testimonial">
+					<p>"الخدمة ممتازة والموظفون سيدات وسادة. السعر منطقي والجودة عالية جدًا. سأعود بكل تأكيد!"</p>
+					<p class="testimonial-author">- محمود السيد</p>
+				</div>
+			</div>
+			<p class="center"><a class="btn primary" href="packages.html">مشاهدة كل الباقات</a></p>
+		</section>
+
+		<section class="container demo-section">
+			<h2>🎥 معرض الصور والفيديوهات</h2>
+			<p class="lead">شاهد صورًا حقيقية للمرافق وكلابنا السعيدة. اكتشف كيف نوفر بيئة آمنة وممتعة لكل حيوان.</p>
+			<div class="gallery">
+				<div class="gallery-item">
+					<img src="assets/img/luxury-room.jpeg" alt="غرفة الإقامة الفاخرة" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">غرفة الإقامة الفاخرة - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+			<img src="assets/img/outdoor-play-area.jpg" alt="منطقة اللعب الخارجية" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">منطقة اللعب الخارجية - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+				<img src="assets/img/agility-path.jpg" alt="مسار الرشاقة" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">مسار الرشاقة - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+				<img src="assets/img/veterinary-clinic.webp" alt="العيادة البيطرية" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">العيادة البيطرية - الصفحة الرئيسية</span>
+				</div>
+				<div class="gallery-item">
+				<img src="assets/img/bath-cleaning.jpg" alt="منطقة الاستحمام والتنظيف" style="width: 100%; height: 100%; object-fit: cover;">
+					<span class="gallery-label">منطقة الاستحمام والتنظيف - الخدمات</span>
+				</div>
+				<div class="gallery-item">
+			<img src="assets/img/forest-paths.webp" alt="مسارات الغابات الآمنة" style="width: 100%; height: 100%; object-fit: cover;">
+				<span class="gallery-label">مسارات الغابات الآمنة - الخدمات</span>
+			</div>
+			</div>
+		</section>
+
+		<section class="container demo-section" style="background: var(--light);">
+			<h2>💬 آراء عملائنا</h2>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+				<div class="testimonial">
+					<p>"كنت قلقًا على كلبي لكن فريق لوفينغ هومز أثبت أنهم يستحقون الثقة. حصل على الرعاية الممتازة وعاد سعيدًا وبصحة جيدة!"</p>
+					<p class="testimonial-author">- أحمد محمد</p>
+				</div>
+				<div class="testimonial">
+					<p>"أحب التحديثات اليومية بالصور! رؤية ملي تلعب وتستمتع كل يوم جعلني أشعر براحة البال الكاملة أثناء سفري."</p>
+					<p class="testimonial-author">- فاطمة علي</p>
+				</div>
+				<div class="testimonial">
+					<p>"الخدمة ممتازة والموظفون سيدات وسادة. السعر منطقي والجودة عالية جدًا. سأعود بكل تأكيد!"</p>
+					<p class="testimonial-author">- محمود السيد</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>نحن متخصصون في تقديم أفضل الخدمات لرعاية كلابك بحب واحترافية. مرافقنا الحديثة وفريقنا المدرب يضمنان سلامة وسعادة حيوانك الأليف.</p>
+			</div>
+			<div>
+				<h4>🔗 الخدمات</h4>
+				<ul>
+					<li><a href="services.html">الخدمات الكاملة</a></li>
+					<li><a href="packages.html">الباقات والأسعار</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل معنا</h4>
+				<ul>
+					<li>☎️ الهاتف: 0790354083</li>
+					<li>📧 البريد: info@lovinghomes.sa</li>
+					<li>📍 العنوان: هونج كونج</li>
+				</ul>
+			</div>
+			<div>
+				<h4>⏰ ساعات العمل</h4>
+				<ul>
+					<li>السبت - الخميس: 8:00 AM - 6:00 PM</li>
+					<li>الجمعة: خدمات طوارئ فقط</li>
+					<li>خدمات بيطرية 24/7 متاحة</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز - جميع الحقوق محفوظة | تصميم احترافي وعصري</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		(function(){
+			const btn = document.querySelector('.nav-toggle');
+			const nav = document.getElementById('main-nav');
+			if(btn) {
+				btn.addEventListener('click', ()=>{
+					const expanded = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', String(!expanded));
+					nav.classList.toggle('active');
+				});
+			}
+		})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

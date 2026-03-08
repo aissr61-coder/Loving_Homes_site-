@@ -1,0 +1,197 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>الباقات والأسعار 💎 - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(255, 107, 107, 0.8) 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>💎 باقاتنا المميزة</h1>
+					<p>اختر الباقة التي تناسب احتياجات كلبك بأفضل سعر وأعلى جودة.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<h2>📦 باقات الإقامة الرئيسية</h2>
+			<div class="grid grid-3" style="margin: 2rem 0;">
+			<div class="package highlight">
+				<h4>⭐ الباقة المميزة</h4>
+				<ul style="list-style: none; text-align: right;">
+					<li>✓ المشي 4 مرات يومياً</li>
+					<li>✓ 4 أنشطة يومية متنوعة</li>
+					<li>✓ مساحة عشب خاصة</li>
+					<li>✓ تحديثات يومية بالصور</li>
+					<li>✓ مكافآت متفق عليها</li>
+					<li>✓ جلسة حلاقة وتنظيف</li>
+					<li>✓ رعاية بيطرية متخصصة</li>
+				</ul>
+				<p style="text-align: center; margin-top: 1rem;">
+					<a href="contact.html" class="btn primary" style="width: 100%;">احجز الآن</a>
+				</p>
+			</div>
+
+			<article class="package-card">
+				<h4>🌟 الباقة الكلاسيكية</h4>
+				<ul style="list-style: none; text-align: right;">
+					<li>✓ المشي 3 مرات يوميًا</li>
+					<li>✓ 3 أنشطة يومية</li>
+					<li>✓ حظيرة لعب داخلية</li>
+					<li>✓ منطقة استرخاء هادئة</li>
+					<li>✓ جلسة حلاقة وتنظيف</li>
+					<li>✓ تحديثات منتظمة</li>
+					<li>✓ رعاية بيطرية متوفرة</li>
+				</ul>
+				<p style="text-align: center; margin-top: 1rem;">
+					<a href="contact.html" class="btn primary" style="width: 100%;">احجز الآن</a>
+				</p>
+			</div>
+
+			<article class="package-card">
+				<h4>☀️ الباقة اليومية</h4>
+				<ul style="list-style: none; text-align: right;">
+					<li>✓ المشي مرتين يوميًا</li>
+					<li>✓ منطقة لعب خارجية</li>
+					<li>✓ مسار رشاقة وألعاب</li>
+					<li>✓ وجبات غذائية متوازنة</li>
+					<li>✓ رعاية وإشراف طوال اليوم</li>
+					<li>✓ حظيرة لعب آمنة</li>
+					<li>✓ مساحة استراحة مريحة</li>
+				</ul>
+				<p style="text-align: center; margin-top: 1rem;">
+					<a href="contact.html" class="btn primary" style="width: 100%;">احجز الآن</a>
+				</p>
+			</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<h2>🎁 باقات مخصصة وخصومات</h2>
+			<div class="grid grid-3">
+				<div class="card">
+					<h3>📅 إقامات طويلة</h3>
+					<p>خصم 20% على الباقات الشهرية و 30% على الباقات السنوية.</p>
+				</div>
+				<div class="card">
+					<h3>👨‍👩‍👧 عائلات متعددة الكلاب</h3>
+					<p>خصم خاص عند إحضار أكثر من كلب واحد حتى 25%.</p>
+				</div>
+				<div class="card">
+					<h3>🤝 برامج الإحالة</h3>
+					<p>احصل على خصم 15% عند إحالة صديق جديد!</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container demo-section">
+			<h2>❓ أسئلة شائعة</h2>
+			<div style="margin: 2rem 0;">
+				<h4>هل يمكن تغيير الباقة أثناء الإقامة؟</h4>
+				<p>نعم، يمكنك تغيير أو ترقية الباقة في أي وقت.</p>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>نحن متخصصون في تقديم أفضل الخدمات لرعاية كلابك بحب واحترافية.</p>
+			</div>
+			<div>
+				<h4>🔗 الروابط</h4>
+				<ul>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل</h4>
+				<ul>
+					<li>☎️ +966-XX-XXXX-XXXX</li>
+					<li>📧 info@lovinghomes.sa</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز - جميع الحقوق محفوظة</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		(function(){const btn=document.querySelector('.nav-toggle');const nav=document.getElementById('main-nav');if(btn){btn.addEventListener('click', ()=>{const e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!e));nav.classList.toggle('active');});}})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

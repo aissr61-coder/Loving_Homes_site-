@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>الإخطارات والنشرات 📬 - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.notification-container {
+			max-width: 800px;
+			margin: 3rem auto;
+			background: white;
+			border-radius: var(--radius);
+			overflow: hidden;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+		}
+		
+		.notification-header {
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			color: white;
+			padding: 2rem;
+			text-align: center;
+		}
+		
+		.notification-content {
+			padding: 2rem;
+		}
+		
+		.notification-section {
+			margin-bottom: 2.5rem;
+			padding-bottom: 2rem;
+			border-bottom: 1px solid var(--border);
+		}
+		
+		.notification-section:last-child {
+			border-bottom: none;
+		}
+		
+		.section-title {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			font-size: 1.2rem;
+			font-weight: 700;
+			color: var(--primary);
+			margin-bottom: 1.5rem;
+		}
+		
+		.toggle-group {
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+		}
+		
+		.toggle-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 1rem;
+			background: var(--light);
+			border-radius: 6px;
+			border: 1px solid var(--border);
+		}
+		
+		.toggle-item-info {
+			display: flex;
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+		
+		.toggle-item-title {
+			font-weight: 600;
+			color: var(--dark);
+		}
+		
+		.toggle-item-desc {
+			font-size: 0.9rem;
+			color: #666;
+		}
+		
+		.toggle-switch {
+			position: relative;
+			width: 50px;
+			height: 28px;
+			background: #ccc;
+			border: none;
+			border-radius: 14px;
+			cursor: pointer;
+			transition: background 0.3s ease;
+		}
+		
+		.toggle-switch.active {
+			background: var(--primary);
+		}
+		
+		.toggle-switch::after {
+			content: '';
+			position: absolute;
+			top: 2px;
+			left: 2px;
+			width: 24px;
+			height: 24px;
+			background: white;
+			border-radius: 50%;
+			transition: left 0.3s ease;
+		}
+		
+		.toggle-switch.active::after {
+			left: 24px;
+		}
+		
+		.email-form {
+			display: flex;
+			gap: 0.5rem;
+		}
+		
+		.email-form input {
+			flex: 1;
+			padding: 12px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			font-family: 'Tajawal', sans-serif;
+		}
+		
+		.email-form button {
+			padding: 12px 20px;
+			background: var(--primary);
+			color: white;
+			border: none;
+			border-radius: 6px;
+			cursor: pointer;
+			font-weight: 600;
+			transition: all 0.3s ease;
+		}
+		
+		.email-form button:hover {
+			background: #ff5252;
+		}
+		
+		.frequency-options {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+			gap: 1rem;
+		}
+		
+		.frequency-btn {
+			padding: 12px;
+			border: 2px solid var(--border);
+			background: white;
+			border-radius: 6px;
+			cursor: pointer;
+			transition: all 0.3s ease;
+			font-weight: 600;
+		}
+		
+		.frequency-btn.active {
+			background: var(--primary);
+			color: white;
+			border-color: var(--primary);
+		}
+		
+		.frequency-btn:hover {
+			border-color: var(--primary);
+		}
+		
+		.notification-history {
+			background: var(--light);
+			border-radius: 6px;
+			padding: 1.5rem;
+			margin-top: 1rem;
+		}
+		
+		.notification-item {
+			background: white;
+			padding: 1rem;
+			border-radius: 6px;
+			border-right: 3px solid var(--primary);
+			margin-bottom: 0.8rem;
+		}
+		
+		.notification-item:last-child {
+			margin-bottom: 0;
+		}
+		
+		.notification-time {
+			font-size: 0.85rem;
+			color: #999;
+		}
+		
+		.notification-title {
+			font-weight: 600;
+			color: var(--dark);
+			margin: 0.3rem 0;
+		}
+		
+		.notification-message {
+			color: #666;
+			font-size: 0.95rem;
+		}
+		
+		.badge {
+			display: inline-block;
+			padding: 3px 10px;
+			background: var(--secondary);
+			color: white;
+			border-radius: 20px;
+			font-size: 0.75rem;
+			font-weight: 600;
+			margin-right: 0.5rem;
+		}
+		
+		.save-btn {
+			width: 100%;
+			padding: 15px;
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			color: white;
+			border: none;
+			border-radius: 6px;
+			font-size: 1.1rem;
+			font-weight: 700;
+			cursor: pointer;
+			margin-top: 2rem;
+			transition: all 0.3s ease;
+		}
+		
+		.save-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, #FF6348 0%, #FF8C00 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>📬 الإخطارات والنشرات البريدية</h1>
+					<p>اختر كيفية تلقي الأخبار والعروض والتحديثات من لوفينغ هومز.</p>
+				</div>
+			</div>
+		</section>
+
+		<div class="container" style="padding: 4rem 0;">
+			<div class="notification-container">
+				<!-- Header -->
+				<div class="notification-header">
+					<h2>⚙️ إعدادات الإخطارات</h2>
+					<p>تحكم بالطريقة التي تريد استقبال الإخطارات بها</p>
+				</div>
+
+				<!-- Content -->
+				<div class="notification-content">
+					<form id="notificationForm">
+						<!-- البريد الإلكتروني -->
+						<div class="notification-section">
+							<div class="section-title">📧 البريد الإلكتروني</div>
+							<div class="email-form">
+								<input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+								<button type="button" id="subscribeBtn">اشترك</button>
+							</div>
+						</div>
+
+						<!-- تكرار الإخطارات -->
+						<div class="notification-section">
+							<div class="section-title">🔄 تكرار الإخطارات</div>
+							<div class="frequency-options">
+								<button type="button" class="frequency-btn active" data-frequency="daily">📅 يومي</button>
+								<button type="button" class="frequency-btn" data-frequency="weekly">📆 أسبوعي</button>
+								<button type="button" class="frequency-btn" data-frequency="monthly">📋 شهري</button>
+								<button type="button" class="frequency-btn" data-frequency="instant">⚡ فوري</button>
+							</div>
+						</div>
+
+						<!-- أنواع الإخطارات -->
+						<div class="notification-section">
+							<div class="section-title">🔔 أنواع الإخطارات</div>
+							<div class="toggle-group">
+								<!-- حجوزات -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">📅 تأكيد الحجوزات</div>
+										<div class="toggle-item-desc">تنبيهات حول الحجوزات الجديدة والمؤكدة</div>
+									</div>
+									<button type="button" class="toggle-switch active" data-notification="bookings"></button>
+								</div>
+
+								<!-- تحديثات يومية -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">📸 التحديثات اليومية</div>
+										<div class="toggle-item-desc">صور وفيديوهات لكلبك مع فريقنا</div>
+									</div>
+									<button type="button" class="toggle-switch active" data-notification="dailyUpdates"></button>
+								</div>
+
+								<!-- تذكيرات المواعيد -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">🕐 تذكيرات المواعيد</div>
+										<div class="toggle-item-desc">تنبيهات قبل المواعيد بـ 24 ساعة</div>
+									</div>
+									<button type="button" class="toggle-switch active" data-notification="reminders"></button>
+								</div>
+
+								<!-- الصحة والعافية -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">🏥 تنبيهات الصحة</div>
+										<div class="toggle-item-desc">معلومات صحية مهمة حول كلبك</div>
+									</div>
+									<button type="button" class="toggle-switch active" data-notification="health"></button>
+								</div>
+
+								<!-- العروض والخصومات -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">🎉 العروض والخصومات</div>
+										<div class="toggle-item-desc">عروض حصرية وخصومات خاصة للمشتركين</div>
+									</div>
+									<button type="button" class="toggle-switch active" data-notification="offers"></button>
+								</div>
+
+								<!-- نصائح وتلميحات -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">💡 نصائح وتلميحات</div>
+										<div class="toggle-item-desc">نصائح مفيدة حول العناية بالكلاب</div>
+									</div>
+									<button type="button" class="toggle-switch active" data-notification="tips"></button>
+								</div>
+
+								<!-- الأخبار والأحداث -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">📰 الأخبار والأحداث</div>
+										<div class="toggle-item-desc">آخر الأخبار والفعاليات الخاصة بنا</div>
+									</div>
+									<button type="button" class="toggle-switch" data-notification="news"></button>
+								</div>
+
+								<!-- رسائل المبيعات -->
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">💼 رسائل المبيعات</div>
+										<div class="toggle-item-desc">معلومات عن خدمات ومنتجات جديدة</div>
+									</div>
+									<button type="button" class="toggle-switch" data-notification="marketing"></button>
+								</div>
+							</div>
+						</div>
+
+						<!-- قنوات الإخطارات -->
+						<div class="notification-section">
+							<div class="section-title">📞 قنوات الإخطارات</div>
+							<div class="toggle-group">
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">📧 البريد الإلكتروني</div>
+										<div class="toggle-item-desc">تلقي الإخطارات على بريدك الإلكتروني</div>
+									</div>
+									<button type="button" class="toggle-switch active" data-channel="email"></button>
+								</div>
+
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">💬 رسائل نصية (SMS)</div>
+										<div class="toggle-item-desc">إشعارات عاجلة على هاتفك</div>
+									</div>
+									<button type="button" class="toggle-switch" data-channel="sms"></button>
+								</div>
+
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">🔔 إشعارات المتصفح</div>
+										<div class="toggle-item-desc">رسائل الإخطارات في المتصفح</div>
+									</div>
+									<button type="button" class="toggle-switch" data-channel="browser"></button>
+								</div>
+
+								<div class="toggle-item">
+									<div class="toggle-item-info">
+										<div class="toggle-item-title">💬 WhatsApp</div>
+										<div class="toggle-item-desc">إخطارات مباشرة على واتس أب</div>
+									</div>
+									<button type="button" class="toggle-switch" data-channel="whatsapp"></button>
+								</div>
+							</div>
+						</div>
+
+						<!-- سجل الإخطارات -->
+						<div class="notification-section">
+							<div class="section-title">📜 سجل الإخطارات الأخيرة</div>
+							<div class="notification-history">
+								<div class="notification-item">
+									<div class="notification-time">منذ ساعتين</div>
+									<div class="notification-title">
+										<span class="badge">صور يومية</span>
+										صور جديدة لماكس من جلسة اليوم
+									</div>
+									<div class="notification-message">تم تحديث ألبوم ماكس بـ 15 صورة جديدة</div>
+								</div>
+
+								<div class="notification-item">
+									<div class="notification-time">أمس</div>
+									<div class="notification-title">
+										<span class="badge">عرض خاص</span>
+										خصم 20% على باقة برايميوم
+									</div>
+									<div class="notification-message">احصل على خصم خاص للمشتركين القدماء</div>
+								</div>
+
+								<div class="notification-item">
+									<div class="notification-time">قبل يومين</div>
+									<div class="notification-title">
+										<span class="badge">تذكير</span>
+										موعد الكشف الطبي الشهري
+									</div>
+									<div class="notification-message">موعد كشف ماكس الدوري الشهري في 15 ديسمبر</div>
+								</div>
+
+								<div class="notification-item">
+									<div class="notification-time">قبل 3 أيام</div>
+									<div class="notification-title">
+										<span class="badge">نصيحة</span>
+										نصيحة العناية بالفراء في فصل الشتاء
+									</div>
+									<div class="notification-message">تعرفوا على أفضل الطرق للعناية بفراء كلبك في الطقس البارد</div>
+								</div>
+
+								<div class="notification-item">
+									<div class="notification-time">قبل أسبوع</div>
+									<div class="notification-title">
+										<span class="badge">تأكيد حجز</span>
+										تم تأكيد حجزك للأسبوع القادم
+									</div>
+									<div class="notification-message">تم تأكيد إقامة ماكس من 20 إلى 25 ديسمبر</div>
+								</div>
+							</div>
+						</div>
+
+						<!-- زر الحفظ -->
+						<button type="submit" class="save-btn">💾 حفظ الإعدادات</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>متخصصون في رعاية الكلاب الشاملة.</p>
+			</div>
+			<div>
+				<h4>🔗 الروابط</h4>
+				<ul>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل</h4>
+				<ul>
+					<li>☎️ +966-XX-XXXX-XXXX</li>
+					<li>📧 info@lovinghomes.sa</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		// Toggle switches
+		document.querySelectorAll('.toggle-switch').forEach(btn => {
+			btn.addEventListener('click', function(e) {
+				e.preventDefault();
+				this.classList.toggle('active');
+			});
+		});
+
+		// Frequency buttons
+		document.querySelectorAll('.frequency-btn').forEach(btn => {
+			btn.addEventListener('click', function(e) {
+				e.preventDefault();
+				document.querySelectorAll('.frequency-btn').forEach(b => b.classList.remove('active'));
+				this.classList.add('active');
+			});
+		});
+
+		// Subscribe button
+		document.getElementById('subscribeBtn').addEventListener('click', function() {
+			const email = document.getElementById('email').value;
+			if(email) {
+				alert(`✓ تم اشتراكك بنجاح على ${email}`);
+				localStorage.setItem('notificationEmail', email);
+			}
+		});
+
+		// Save settings
+		document.getElementById('notificationForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			const settings = {
+				email: document.getElementById('email').value,
+				frequency: document.querySelector('.frequency-btn.active').dataset.frequency,
+				notifications: {},
+				channels: {}
+			};
+
+			document.querySelectorAll('[data-notification]').forEach(btn => {
+				settings.notifications[btn.dataset.notification] = btn.classList.contains('active');
+			});
+
+			document.querySelectorAll('[data-channel]').forEach(btn => {
+				settings.channels[btn.dataset.channel] = btn.classList.contains('active');
+			});
+
+			localStorage.setItem('notificationSettings', JSON.stringify(settings));
+			alert('✓ تم حفظ إعداداتك بنجاح!');
+		});
+
+		// Load saved settings
+		window.addEventListener('load', function() {
+			const saved = localStorage.getItem('notificationSettings');
+			if(saved) {
+				const settings = JSON.parse(saved);
+				if(settings.email) document.getElementById('email').value = settings.email;
+				// Load other settings...
+			}
+		});
+
+		(function(){
+			const btn = document.querySelector('.nav-toggle');
+			const nav = document.getElementById('main-nav');
+			if(btn) {
+				btn.addEventListener('click', ()=>{
+					const expanded = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', String(!expanded));
+					nav.classList.toggle('active');
+				});
+			}
+		})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

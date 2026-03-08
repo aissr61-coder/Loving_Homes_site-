@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>مرافقنا 🏗️ - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.facility-card {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			align-items: stretch;
+			gap: 0;
+			margin-bottom: 3rem;
+			border-radius: 12px;
+			overflow: hidden;
+			box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+			transition: all 0.3s ease;
+		}
+
+		.facility-card:hover {
+			box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+			transform: translateY(-3px);
+		}
+
+		.facility-card img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+
+		.facility-content {
+			padding: 2.5rem;
+			background: white;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+
+		.facility-content h2 {
+			color: var(--primary);
+			font-size: 1.8rem;
+			margin-bottom: 1rem;
+		}
+
+		.facility-content p {
+			color: #555;
+			line-height: 1.8;
+			margin-bottom: 1rem;
+		}
+
+		.facility-content ul {
+			list-style: none;
+			padding: 0;
+		}
+
+		.facility-content li {
+			padding: 0.5rem 0 0.5rem 2rem;
+			position: relative;
+			color: #555;
+		}
+
+		.facility-content li:before {
+			content: "✓";
+			position: absolute;
+			left: 0;
+			color: var(--primary);
+			font-weight: bold;
+		}
+
+		@media (max-width: 768px) {
+			.facility-card {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		.modal {
+			display: none;
+			position: fixed;
+			z-index: 1000;
+			inset: 0;
+			background: rgba(0,0,0,0.5);
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
+		}
+
+		.modal.active {
+			display: flex;
+		}
+
+		.modal-content {
+			background: white;
+			border-radius: 12px;
+			padding: 2rem;
+			max-width: 600px;
+			width: 100%;
+			max-height: 80vh;
+			overflow-y: auto;
+		}
+
+		.modal-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 1.5rem;
+			border-bottom: 2px solid var(--light);
+			padding-bottom: 1rem;
+		}
+
+		.modal-header h2 {
+			margin: 0;
+			color: var(--primary);
+		}
+
+		.modal-close {
+			background: none;
+			border: none;
+			font-size: 2rem;
+			cursor: pointer;
+			color: var(--dark);
+		}
+
+		.modal-links {
+			display: grid;
+			gap: 1rem;
+		}
+
+		.modal-link {
+			display: block;
+			padding: 1rem;
+			background: var(--light);
+			border-right: 4px solid var(--primary);
+			border-radius: 4px;
+			text-decoration: none;
+			color: var(--dark);
+			transition: all 0.3s ease;
+		}
+
+		.modal-link:hover {
+			background: var(--primary);
+			color: white;
+		}
+
+		.discover-btn-header {
+			background: var(--primary);
+			color: white;
+			border: none;
+			padding: 0.5rem 1rem;
+			border-radius: 6px;
+			cursor: pointer;
+			font-weight: 700;
+			transition: all 0.3s ease;
+		}
+
+		.discover-btn-header:hover {
+			background: var(--secondary);
+			transform: translateY(-2px);
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(255, 107, 107, 0.8) 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>🏢 اكتشف مرافقنا الفاخرة</h1>
+					<p>بيئة آمنة وراقية مصممة بعناية لضمان راحة وسعادة كلبك في كل لحظة</p>
+				</div>
+			</div>
+		</section>
+
+		<div class="container">
+			<h1>مرافقنا المتكاملة</h1>
+			<p class="lead">في لوفينغ هومز، نؤمن بأن البيئة تلعب دوراً حاسماً في رفاهية حيوانك الأليف. لقد قمنا بتطوير مرافق احترافية تجمع بين الراحة والأمان والعناية المميزة، مع فريق متخصص يعمل على مدار الساعة.</p>
+
+			<!-- Facilities with professional cards -->
+			<div class="facility-card">
+				<img src="assets/img/outdoor-play-area.jpg" alt="مساحات لعب داخلية وخارجية">
+				<div class="facility-content">
+					<h2>🏃 مساحات لعب داخلية وخارجية</h2>
+					<p>مساحات واسعة وآمنة مغطاة بعشب اصطناعي عالي الجودة ومجهزة بألعاب تحفيزية متنوعة وحواجز أمان قوية.</p>
+					<ul>
+						<li>أقسام منفصلة حسب الفئة العمرية والطاقة</li>
+						<li>مراقبة مستمرة للسلامة والتفاعلات</li>
+						<li>تجهيزات رشاقة واختبارات مهارات</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="facility-card">
+				<img src="assets/img/luxury-room.jpeg" alt="غرف إقامة مريحة">
+				<div class="facility-content">
+					<h2>🛏️ غرف إقامة مريحة وفاخرة</h2>
+					<p>غرف خاصة ومشتركة مزودة بأنظمة تدفئة وتبريد ذكية، أرضيات سهلة التنظيف، وأسرّة مبطنة بأنسجة طبيعية.</p>
+					<ul>
+						<li>تخصيص كامل حسب احتياجات كل كلب</li>
+						<li>خيارات غذائية متعددة وآمنة</li>
+						<li>إضاءة هادئة وتهوية ممتازة</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="facility-card">
+				<img src="assets/img/veterinary-clinic.webp" alt="عيادة بيطرية">
+				<div class="facility-content">
+					<h2>🏥 عيادة بيطرية متقدمة</h2>
+					<p>عيادة مجهزة بأحدث الأجهزة التشخيصية والعلاجية، يعمل فيها أطباء بيطريون متخصصون متاحون 24/7 لأي طارئة.</p>
+					<ul>
+						<li>فحوصات روتينية وعلاجات متقدمة</li>
+						<li>خط طوارئ فوري وسريع الاستجابة</li>
+						<li>سجلات طبية رقمية محدثة باستمرار</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="facility-card">
+				<img src="assets/img/bath-cleaning.jpg" alt="صالون تجميل">
+				<div class="facility-content">
+					<h2>💇 صالون تجميل وعناية</h2>
+					<p>صالون احترافي مزود بمنتجات عناية عالية الجودة متخصصة لجميع أنواع الفراء والجلد.</p>
+					<ul>
+						<li>استحمام آمن ولطيف بمنتجات طبيعية</li>
+						<li>تقليم أظافر وتنظيف آذن متخصص</li>
+						<li>علاجات جلدية حسب الحاجة</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="facility-card">
+				<img src="assets/img/agility-path.jpg" alt="مسارات رشاقة وتدريب">
+				<div class="facility-content">
+					<h2>🎯 مسارات رشاقة وتدريب</h2>
+					<p>مساحة متخصصة بمعدات احترافية وتدريبات موجهة من مدربين معتمدين لتطوير مهارات كلبك.</p>
+					<ul>
+						<li>برامج تدريب مخصصة حسب العمر والمستوى</li>
+						<li>تقييم السلوك والمهارات بشكل دوري</li>
+						<li>تمارين اجتماعية وتفاعلية آمنة</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="facility-card">
+				<img src="assets/img/forest-paths.webp" alt="مسارات برية آمنة">
+				<div class="facility-content">
+					<h2>🌲 مسارات برية وغابات آمنة</h2>
+					<p>بيئة طبيعية محاطة بأسوار آمنة وآمنة تماماً، توفر تحفيزاً طبيعياً وتمارين بدنية ممتازة.</p>
+					<ul>
+						<li>تضاريس طبيعية متنوعة وآمنة</li>
+						<li>مراقبة مستمرة من قبل الموظفين</li>
+						<li>بيئة محفزة للعقل والجسد</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<!-- Videos Section -->
+		<section style="margin-top: 4rem; padding: 3rem; background: var(--light); border-radius: 12px; text-align: center;">
+			<h2>📹 شاهد فيديوهاتنا</h2>
+			<p class="lead" style="margin-bottom: 1.5rem;">جولة تعريفية بالمرافق وخدماتنا لمزيد من الاطمئنان.</p>
+			<div style="text-align: center; margin: 0 auto; max-width: 100%;">
+				<video width="100%" height="auto" controls style="border-radius: 8px; max-width: 800px;">
+					<source src="assets/video/service-video.mp4" type="video/mp4">
+					متصفحك لا يدعم عنصر الفيديو.
+				</video>
+			</div>
+		</section>
+	</main>
+
+	<!-- Discover Modal -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<footer class="site-footer">
+		<div class="container footer-inner">
+			<div><strong>لوفينغ هومز</strong></div>
+			<nav aria-label="روابط سريعة"><ul><li><a href="index.html">الرئيسية</a></li></ul></nav>
+		</div>
+	</footer>
+
+	<script src="js/scripts.js"></script>
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+
+		(function(){const btn=document.querySelector('.nav-toggle');const nav=document.getElementById('main-nav');btn.addEventListener('click', ()=>{const e=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!e));nav.classList.toggle('open');});})();
+	</script>
+</body>
+</html>

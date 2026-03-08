@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>ملفات الكلاب 🐶 - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.profile-form {
+			background: white;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 2rem;
+			max-width: 600px;
+			margin: 2rem auto;
+		}
+		
+		.form-section {
+			margin-bottom: 2rem;
+			padding-bottom: 2rem;
+			border-bottom: 1px solid var(--border);
+		}
+		
+		.form-section:last-child {
+			border-bottom: none;
+		}
+		
+		.form-section h3 {
+			color: var(--primary);
+			font-size: 1.2rem;
+			margin-bottom: 1rem;
+		}
+		
+		.form-group {
+			margin-bottom: 1.5rem;
+		}
+		
+		.form-group label {
+			display: block;
+			margin-bottom: 0.5rem;
+			font-weight: 600;
+			color: var(--dark);
+		}
+		
+		.form-group input,
+		.form-group select,
+		.form-group textarea {
+			width: 100%;
+			padding: 12px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			font-family: 'Tajawal', sans-serif;
+			font-size: 1rem;
+			direction: rtl;
+		}
+		
+		.form-group textarea {
+			resize: vertical;
+			min-height: 100px;
+		}
+		
+		.form-group input:focus,
+		.form-group select:focus,
+		.form-group textarea:focus {
+			outline: none;
+			border-color: var(--primary);
+			box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+		}
+		
+		.form-row {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+		}
+		
+		@media (max-width: 600px) {
+			.form-row {
+				grid-template-columns: 1fr;
+			}
+		}
+		
+		.checkbox-group {
+			display: flex;
+			flex-direction: column;
+			gap: 0.8rem;
+		}
+		
+		.checkbox-group label {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			cursor: pointer;
+			margin: 0;
+		}
+		
+		.checkbox-group input[type="checkbox"] {
+			width: auto;
+			cursor: pointer;
+		}
+		
+		.profile-preview {
+			background: var(--light);
+			border-radius: var(--radius);
+			padding: 2rem;
+			margin-top: 2rem;
+		}
+		
+		.profile-info {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1rem;
+			margin: 1rem 0;
+		}
+		
+		.info-item {
+			background: white;
+			padding: 1rem;
+			border-radius: 6px;
+			border-right: 3px solid var(--primary);
+		}
+		
+		.info-label {
+			color: #999;
+			font-size: 0.85rem;
+			font-weight: 600;
+		}
+		
+		.info-value {
+			color: var(--dark);
+			font-size: 1.1rem;
+			font-weight: 600;
+			margin-top: 0.3rem;
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(255, 107, 107, 0.8) 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>🐶 ملف الكلب الشخصي</h1>
+					<p>أنشئ ملف تعريفي لكلبك لتسهيل عملية الحجز وتخصيص الرعاية.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<div class="profile-form">
+				<form id="petProfileForm">
+					<!-- معلومات الكلب الأساسية -->
+					<div class="form-section">
+						<h3>📋 معلومات الكلب الأساسية</h3>
+						
+						<div class="form-group">
+							<label for="dogName">اسم الكلب *</label>
+							<input type="text" id="dogName" name="dogName" required>
+						</div>
+
+						<div class="form-row">
+							<div class="form-group">
+								<label for="breed">السلالة *</label>
+								<input type="text" id="breed" name="breed" required>
+							</div>
+							<div class="form-group">
+								<label for="age">العمر (بالسنوات) *</label>
+								<input type="number" id="age" name="age" min="0" step="0.1" required>
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-group">
+								<label for="weight">الوزن (بالكيلوجرام) *</label>
+								<input type="number" id="weight" name="weight" min="0" step="0.1" required>
+							</div>
+							<div class="form-group">
+								<label for="color">اللون والعلامات</label>
+								<input type="text" id="color" name="color" placeholder="مثال: أسود مع بقع بيضاء">
+							</div>
+						</div>
+
+						<div class="form-row">
+							<div class="form-group">
+								<label for="gender">النوع *</label>
+								<select id="gender" name="gender" required>
+									<option value="">اختر النوع</option>
+									<option value="male">ذكر</option>
+									<option value="female">أنثى</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label for="microchip">رقم الشريحة الإلكترونية</label>
+								<input type="text" id="microchip" name="microchip" placeholder="إن وجدت">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="personality">شخصية الكلب ومزاجه</label>
+							<textarea id="personality" name="personality" placeholder="اكتب وصفاً لشخصية كلبك، طباعه، وسلوكياته..."></textarea>
+						</div>
+					</div>
+
+					<!-- المعلومات الصحية -->
+					<div class="form-section">
+						<h3>🏥 المعلومات الصحية</h3>
+						
+						<div class="form-row">
+							<div class="form-group">
+								<label for="vetName">اسم الطبيب البيطري</label>
+								<input type="text" id="vetName" name="vetName">
+							</div>
+							<div class="form-group">
+								<label for="vetPhone">هاتف العيادة</label>
+								<input type="tel" id="vetPhone" name="vetPhone">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label>الحالات الطبية المعروفة</label>
+							<textarea id="medicalConditions" name="medicalConditions" placeholder="أي أمراض أو حالات صحية معروفة؟"></textarea>
+						</div>
+
+						<div class="form-group">
+							<label for="vaccinations">تاريخ آخر تطعيم</label>
+							<input type="date" id="vaccinations" name="vaccinations">
+						</div>
+
+						<div class="form-group">
+							<label>الأدوية الحالية</label>
+							<textarea id="medications" name="medications" placeholder="اكتب أسماء وجرعات الأدوية التي يتناولها الكلب حالياً..."></textarea>
+						</div>
+
+						<div class="form-group">
+							<label>الحساسيات (طعام، أدوية، أخرى)</label>
+							<textarea id="allergies" name="allergies" placeholder="أي حساسيات معروفة؟ كيف يتفاعل الكلب؟"></textarea>
+						</div>
+					</div>
+
+					<!-- التفضيلات الغذائية -->
+					<div class="form-section">
+						<h3>🥗 التفضيلات الغذائية</h3>
+						
+						<div class="form-group">
+							<label>نوع الطعام المفضل</label>
+							<div class="checkbox-group">
+								<label>
+									<input type="checkbox" name="foodType" value="dry"> غذاء جاف
+								</label>
+								<label>
+									<input type="checkbox" name="foodType" value="wet"> غذاء رطب
+								</label>
+								<label>
+									<input type="checkbox" name="foodType" value="raw"> غذاء طبيعي (Raw)
+								</label>
+								<label>
+									<input type="checkbox" name="foodType" value="special"> غذاء خاص (حمية طبية)
+								</label>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="foodBrand">العلامة التجارية/النوع المستخدم حالياً</label>
+							<input type="text" id="foodBrand" name="foodBrand">
+						</div>
+
+						<div class="form-group">
+							<label for="mealTimes">أوقات الوجبات المفضلة</label>
+							<input type="text" id="mealTimes" name="mealTimes" placeholder="مثال: 7 صباحاً و 6 مساءً">
+						</div>
+
+						<div class="form-group">
+							<label>الأطعمة الممنوعة</label>
+							<textarea id="forbiddenFoods" name="forbiddenFoods" placeholder="أي أطعمة يجب تجنبها؟"></textarea>
+						</div>
+					</div>
+
+					<!-- السلوك والأنشطة -->
+					<div class="form-section">
+						<h3>🏃 السلوك والأنشطة</h3>
+						
+						<div class="form-group">
+							<label>مستوى الطاقة</label>
+							<select id="energyLevel" name="energyLevel">
+								<option value="">اختر المستوى</option>
+								<option value="low">منخفض - يفضل الراحة</option>
+								<option value="medium">متوسط - نشاط معتدل</option>
+								<option value="high">عالي - نشاط مكثف</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label>التفاعل مع كلاب أخرى</label>
+							<select id="dogSocial" name="dogSocial">
+								<option value="">اختر...</option>
+								<option value="friendly">ودود جداً مع كلاب أخرى</option>
+								<option value="neutral">محايد</option>
+								<option value="aggressive">عدواني أو يفضل الانفراد</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label>الأنشطة والألعاب المفضلة</label>
+							<textarea id="favoriteActivities" name="favoriteActivities" placeholder="ما هي الأنشطة والألعاب التي يحبها؟"></textarea>
+						</div>
+
+						<div class="form-group">
+							<label>السلوكيات المهمة</label>
+							<textarea id="behaviors" name="behaviors" placeholder="أي سلوكيات معينة يجب أن نعرفها؟ (مثل: خوف من الأصوات، عدم تسلق السلالم، إلخ)"></textarea>
+						</div>
+					</div>
+
+					<!-- معلومات المالك -->
+					<div class="form-section">
+						<h3>👤 معلومات المالك</h3>
+						
+						<div class="form-group">
+							<label for="ownerName">اسم المالك *</label>
+							<input type="text" id="ownerName" name="ownerName" required>
+						</div>
+
+						<div class="form-row">
+							<div class="form-group">
+								<label for="phone">رقم الهاتف *</label>
+								<input type="tel" id="phone" name="phone" required>
+							</div>
+							<div class="form-group">
+								<label for="email">البريد الإلكتروني *</label>
+								<input type="email" id="email" name="email" required>
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="emergency">رقم الطوارئ (جهة اتصال ثانية)</label>
+							<input type="tel" id="emergency" name="emergency">
+						</div>
+					</div>
+
+					<!-- ملاحظات و موافقات -->
+					<div class="form-section">
+						<h3>✅ التأكيدات والموافقات</h3>
+						
+						<div class="form-group">
+							<label>ملاحظات إضافية</label>
+							<textarea id="additionalNotes" name="additionalNotes" placeholder="أي معلومات إضافية تود مشاركتها؟"></textarea>
+						</div>
+
+						<div class="checkbox-group">
+							<label>
+								<input type="checkbox" id="agreeToTerms" name="agreeToTerms" required>
+								أوافق على استخدام هذه المعلومات لتحسين خدمات الرعاية لكلبي
+							</label>
+							<label>
+								<input type="checkbox" id="allowPhotos" name="allowPhotos">
+								أسمح بمشاركة الصور والفيديوهات على وسائل التواصل الاجتماعي
+							</label>
+						</div>
+					</div>
+
+					<div style="text-align: center; margin-top: 2rem;">
+						<button type="submit" class="btn primary" style="min-width: 200px; padding: 15px 30px; font-size: 1.1rem;">
+							حفظ ملف الكلب
+						</button>
+					</div>
+				</form>
+			</div>
+
+			<div class="profile-preview" id="preview" style="display: none;">
+				<h2>📄 معاينة الملف الشخصي</h2>
+				<div class="profile-info">
+					<div class="info-item">
+						<div class="info-label">اسم الكلب</div>
+						<div class="info-value" id="previewName">-</div>
+					</div>
+					<div class="info-item">
+						<div class="info-label">السلالة</div>
+						<div class="info-value" id="previewBreed">-</div>
+					</div>
+					<div class="info-item">
+						<div class="info-label">العمر</div>
+						<div class="info-value" id="previewAge">-</div>
+					</div>
+					<div class="info-item">
+						<div class="info-label">الوزن</div>
+						<div class="info-value" id="previewWeight">-</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>متخصصون في رعاية الكلاب الشاملة.</p>
+			</div>
+			<div>
+				<h4>🔗 الروابط</h4>
+				<ul>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل</h4>
+				<ul>
+					<li>☎️ +966-XX-XXXX-XXXX</li>
+					<li>📧 info@lovinghomes.sa</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		document.getElementById('petProfileForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			
+			// جمع البيانات
+			const dogName = document.getElementById('dogName').value;
+			const breed = document.getElementById('breed').value;
+			const age = document.getElementById('age').value;
+			const weight = document.getElementById('weight').value;
+			
+			// تحديث المعاينة
+			document.getElementById('previewName').textContent = dogName || '-';
+			document.getElementById('previewBreed').textContent = breed || '-';
+			document.getElementById('previewAge').textContent = age ? age + ' سنة' : '-';
+			document.getElementById('previewWeight').textContent = weight ? weight + ' كغ' : '-';
+			document.getElementById('preview').style.display = 'block';
+			
+			// حفظ البيانات
+			const formData = new FormData(this);
+			const data = Object.fromEntries(formData);
+			localStorage.setItem('petProfile', JSON.stringify(data));
+			
+			alert('✓ تم حفظ ملف الكلب بنجاح!');
+		});
+		
+		// تحميل البيانات المحفوظة
+		window.addEventListener('load', function() {
+			const saved = localStorage.getItem('petProfile');
+			if(saved) {
+				const data = JSON.parse(saved);
+				Object.keys(data).forEach(key => {
+					const element = document.getElementById(key);
+					if(element) {
+						if(element.type === 'checkbox') {
+							element.checked = data[key];
+						} else {
+							element.value = data[key];
+						}
+					}
+				});
+			}
+		});
+		
+		(function(){
+			const btn = document.querySelector('.nav-toggle');
+			const nav = document.getElementById('main-nav');
+			if(btn) {
+				btn.addEventListener('click', ()=>{
+					const expanded = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', String(!expanded));
+					nav.classList.toggle('active');
+				});
+			}
+		})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

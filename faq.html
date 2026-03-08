@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>الأسئلة الشائعة ❓ - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.faq-item {
+			background: white;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			margin-bottom: 1rem;
+			overflow: hidden;
+		}
+		
+		.faq-question {
+			padding: 1.5rem;
+			background: var(--light);
+			cursor: pointer;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			font-weight: 600;
+			transition: all 0.3s ease;
+		}
+		
+		.faq-question:hover {
+			background: #e8f7f7;
+		}
+		
+		.faq-toggle {
+			font-size: 1.5rem;
+			transition: transform 0.3s ease;
+		}
+		
+		.faq-item.active .faq-toggle {
+			transform: rotate(180deg);
+		}
+		
+		.faq-answer {
+			padding: 0 1.5rem;
+			max-height: 0;
+			overflow: hidden;
+			transition: all 0.3s ease;
+		}
+		
+		.faq-item.active .faq-answer {
+			max-height: 500px;
+			padding: 1.5rem;
+		}
+		
+		.faq-answer p {
+			margin: 0.5rem 0;
+			color: #555;
+			line-height: 1.8;
+		}
+		
+		.faq-answer ul {
+			list-style: none;
+			text-align: right;
+			margin: 1rem 0;
+		}
+		
+		.faq-answer li {
+			padding: 0.3rem 0;
+			padding-right: 1.5rem;
+			position: relative;
+		}
+		
+		.faq-answer li:before {
+			content: "✓";
+			position: absolute;
+			right: 0;
+			color: var(--primary);
+			font-weight: bold;
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, var(--primary) 0%, rgba(255, 107, 107, 0.8) 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>❓ الأسئلة الشائعة</h1>
+					<p>إجابات شاملة على الأسئلة التي قد تكون لديك حول خدماتنا.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<h2>📌 متطلبات الدخول والإقامة</h2>
+			
+			<div class="faq-item active">
+				<div class="faq-question">
+					<span>ما هي متطلبات دخول كلبي إلى الفندق؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>نطلب منك توفير المستندات التالية:</p>
+					<ul>
+						<li>شهادة التطعيم الحديثة (خاصة داء الكلب)</li>
+						<li>فحص طبي حديث من الطبيب البيطري</li>
+						<li>شهادة خلو من الأمراض المعدية</li>
+						<li>سجل التاريخ الطبي للكلب</li>
+					</ul>
+					<p>هذه المتطلبات ضرورية لضمان سلامة جميع الكلاب في الفندق.</p>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>هل يمكن للكلاب العدوانية البقاء عندكم؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>الكلاب العدوانية بحاجة إلى رعاية خاصة وبيئة منفصلة. نتقبلها بشروط:</p>
+					<ul>
+						<li>تقييم سلوكي مسبق من قبل مدربينا</li>
+						<li>إقامة في مساحة منفصلة آمنة</li>
+						<li>إشراف مكثف ومدربون متخصصون</li>
+						<li>غرامة إضافية لتغطية تكاليف الرعاية</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>ماذا عن الكلاب كبيرة السن أو التي تعاني من مشاكل صحية؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>نرحب بالكلاب في أي عمر ومع أي حالات صحية. نقدم:</p>
+					<ul>
+						<li>رعاية طبية فائقة المستوى</li>
+						<li>مراقبة دقيقة وتقارير يومية للمالك</li>
+						<li>أنشطة مخصصة حسب الحالة الصحية</li>
+						<li>أدوية منتظمة وإدارة دقيقة للحالات</li>
+						<li>علاجات فيزيائية إذا لزم الأمر</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>كم مرة يمكن تغيير الباقة أثناء الإقامة؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>يمكن تغيير الباقة في أي وقت. الإجراء:</p>
+					<ul>
+						<li>إبلاغ فريقنا قبل بدء النشاط التالي</li>
+						<li>حساب الفرق في الأسعار للأيام المتبقية</li>
+						<li>استرجاع الفرق أو دفع المبلغ الإضافي</li>
+						<li>تجديد خطة الأنشطة فوراً</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0; background: var(--light); margin: 0 -20px; padding: 4rem 20px;">
+			<h2>💳 الدفع والحجز</h2>
+			
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>ما هي طرق الدفع المتاحة؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>نقبل عدة طرق دفع آمنة:</p>
+					<ul>
+						<li>بطاقات الائتمان والخصم</li>
+						<li>التحويل البنكي</li>
+						<li>المحافظ الرقمية</li>
+						<li>الدفع عند الاستلام (للحجوزات القريبة)</li>
+					</ul>
+					<p>جميع المعاملات محمية وآمنة بالكامل.</p>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>هل هناك رسوم إلغاء أو تعديل للحجز؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>سياسة الإلغاء والتعديل:</p>
+					<ul>
+						<li>إلغاء قبل 7 أيام: استرجاع كامل المبلغ</li>
+						<li>إلغاء قبل 3 أيام: استرجاع 50% من المبلغ</li>
+						<li>إلغاء قبل يومين: لا يوجد استرجاع</li>
+						<li>التعديل مجاني قبل 7 أيام</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>هل هناك تخفيفات للحجوزات المتكررة؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>نعم! نقدم خصومات للعملاء الدائمين:</p>
+					<ul>
+						<li>3 إقامات: خصم 5%</li>
+						<li>6 إقامات: خصم 10%</li>
+						<li>12 إقامة سنوية: خصم 15%</li>
+						<li>برنامج الإحالة: تحصل على خصم 20%</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<h2>🏥 الخدمات الطبية والرعاية</h2>
+			
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>ماذا يحدث في حالة فوات أحد الأدوية الضرورية؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>نتعامل مع الحالات الطبية بمسؤولية عالية:</p>
+					<ul>
+						<li>نتأكد من أخذ جميع الأدوية الموصوفة في أوقاتها</li>
+						<li>لدينا صيدلية محتفظة بالأدوية الشائعة</li>
+						<li>الطبيب البيطري متاح للطوارئ 24/7</li>
+						<li>نرسل تنبيهات للمالك بكل جرعة</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>هل تغطون التكاليف الطبية الطارئة؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>بخصوص الطوارئ الطبية:</p>
+					<ul>
+						<li>جميع الفحوصات الأساسية مشمولة بالباقة</li>
+						<li>الإجراءات الطبية الطارئة: نتواصل مع المالك أولاً</li>
+						<li>يتم إرسال فواتير المصاريف الإضافية</li>
+						<li>نحتفظ بتأمين ضد حالات الطوارئ</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>كيف يتم التعامل مع الحساسيات الغذائية؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>الحساسيات الغذائية تؤخذ على محمل الجد:</p>
+					<ul>
+						<li>تجميع معلومات مفصلة عن الحساسيات</li>
+						<li>توفير طعام خاص إذا لزم الأمر (إحضار المالك)</li>
+						<li>مطبخ منفصل للأطعمة الخاصة</li>
+						<li>مراقبة مستمرة لأي رد فعل</li>
+						<li>استشارة طبيب بيطري متخصص</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0; background: var(--light); margin: 0 -20px; padding: 4rem 20px;">
+			<h2>👥 الأنشطة والاجتماعيات</h2>
+			
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>هل يمكن للكلب أن يختار عدم اللعب مع كلاب أخرى؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>بالتأكيد! احترام رغبات الكلب أولويتنا:</p>
+					<ul>
+						<li>يمكن طلب إقامة بدون لعب اجتماعي</li>
+						<li>توفير أنشطة فردية مخصصة</li>
+						<li>مساحات منفصلة آمنة وهادئة</li>
+						<li>ألعاب فردية وبرامج تدريب شخصية</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="faq-item">
+				<div class="faq-question">
+					<span>لماذا يجب أن أختار الأنشطة الخفيفة بدلاً من العالية؟</span>
+					<span class="faq-toggle">▼</span>
+				</div>
+				<div class="faq-answer">
+					<p>مستويات النشاط تعتمد على حالة الكلب:</p>
+					<ul>
+						<li>الأنشطة الخفيفة: للكلاب كبيرة السن والحامل</li>
+						<li>الأنشطة الخفيفة: للكلاب التي تعاني من مشاكل صحية</li>
+						<li>الأنشطة الخفيفة: للكلاب الكسولة التي تحتاج استرخاء</li>
+						<li>نختار المستوى المناسب مع المالك</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>نحن متخصصون في تقديم أفضل الخدمات لرعاية كلابك بحب واحترافية.</p>
+			</div>
+			<div>
+				<h4>🔗 الروابط</h4>
+				<ul>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="faq.html">الأسئلة الشائعة</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل</h4>
+				<ul>
+					<li>☎️ +966-XX-XXXX-XXXX</li>
+					<li>📧 info@lovinghomes.sa</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز - جميع الحقوق محفوظة</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		document.querySelectorAll('.faq-question').forEach(question => {
+			question.addEventListener('click', function() {
+				const item = this.parentElement;
+				item.classList.toggle('active');
+			});
+		});
+		
+		(function(){
+			const btn = document.querySelector('.nav-toggle');
+			const nav = document.getElementById('main-nav');
+			if(btn) {
+				btn.addEventListener('click', ()=>{
+					const expanded = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', String(!expanded));
+					nav.classList.toggle('active');
+				});
+			}
+		})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>

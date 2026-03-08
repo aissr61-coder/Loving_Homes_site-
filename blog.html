@@ -1,0 +1,326 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>المدونة 📰 - لوفينغ هومز</title>
+	<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/style.css">
+	<style>
+		.blog-post {
+			background: white;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			overflow: hidden;
+			margin-bottom: 2rem;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+			transition: all 0.3s ease;
+		}
+		
+		.blog-post:hover {
+			box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+			transform: translateY(-3px);
+		}
+		
+		.blog-image {
+			width: 100%;
+			height: 250px;
+			background: linear-gradient(135deg, var(--primary), var(--secondary));
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-size: 2rem;
+		}
+		
+		.blog-content {
+			padding: 2rem;
+		}
+		
+		.blog-date {
+			color: var(--primary);
+			font-size: 0.9rem;
+			margin-bottom: 0.5rem;
+		}
+		
+		.blog-title {
+			font-size: 1.5rem;
+			color: var(--dark);
+			margin: 0.5rem 0;
+		}
+		
+		.blog-excerpt {
+			color: #666;
+			margin: 1rem 0;
+			line-height: 1.8;
+		}
+		
+		.blog-meta {
+			display: flex;
+			gap: 2rem;
+			font-size: 0.9rem;
+			color: #999;
+			margin-top: 1rem;
+		}
+		
+		.read-more {
+			display: inline-block;
+			color: var(--primary);
+			font-weight: 600;
+			margin-top: 1rem;
+			text-decoration: none;
+			transition: all 0.3s ease;
+		}
+		
+		.read-more:hover {
+			color: var(--secondary);
+		}
+		
+		.blog-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+			gap: 2rem;
+		}
+		
+		.blog-category {
+			display: inline-block;
+			background: var(--light);
+			padding: 0.3rem 0.8rem;
+			border-radius: 20px;
+			font-size: 0.85rem;
+			color: var(--primary);
+			margin-right: 0.5rem;
+			margin-bottom: 0.5rem;
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a class="brand" href="index.html">🐾 لوفينغ هومز</a>
+			<button class="nav-toggle">☰ القائمة</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="index.html">الرئيسية</a></li>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="facilities.html">المرافق</a></li>
+					<li><a href="packages.html">الباقات</a></li>
+					<li><a href="booking.html">الحجز</a></li>
+					<li><a href="contact.html">اتصل بنا</a></li>
+					<li><button class="discover-btn-header" onclick="openDiscoverModal()">🔍 استكشف</button></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Accessibility Font Size Widget -->
+	<div id="font-access-widget" style="position: fixed; right: 2rem; top: 6rem; z-index: 2000;">
+		<div class="font-widget">
+			<button id="font-increase" aria-label="تكبير الخط">+A</button>
+			<button id="font-decrease" aria-label="تصغير الخط">-A</button>
+			<button id="font-reset" aria-label="إعادة الخط">Reset</button>
+		</div>
+	</div>
+	<!-- /Accessibility Widget -->
+
+	<main>
+		<section class="hero" style="background: linear-gradient(135deg, var(--secondary) 0%, rgba(78, 205, 196, 0.8) 100%);">
+			<div class="container hero-inner">
+				<div class="hero-text">
+					<h1>📰 مدونتنا</h1>
+					<p>نصائح صحية، قصص مؤثرة، وأخبار فندق لوفينغ هومز.</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0;">
+			<div class="blog-list">
+				
+				<!-- Post 1 -->
+				<div class="blog-post">
+					<div class="blog-image" style="background-image: url('assets/img/blog-nutrition.jpg'); background-size: cover; background-position: center;"> </div>
+					<div class="blog-content">
+						<span class="blog-category">🏥 صحة</span>
+						<div class="blog-date">28 فبراير 2026</div>
+						<h3 class="blog-title">التغذية الصحيحة لكلبك</h3>
+						<p class="blog-excerpt">اختيار الغذاء المناسب لكلبك يلعب دوراً حاسماً في صحته وعمره. تعرف على أنواع الأطعمة الموصى بها وكيفية تجنب الأطعمة الضارة...</p>
+						<div class="blog-meta">
+							<span>⏱️ 5 دقائق قراءة</span>
+							<span>👤 بقلم: د. أحمد علي</span>
+						</div>
+						<a href="#" class="read-more">اقرأ المزيد →</a>
+					</div>
+				</div>
+
+				<!-- Post 2 -->
+				<div class="blog-post">
+					<div class="blog-image" style="background-image: url('assets/img/blog-training.jpg'); background-size: cover; background-position: center;"> </div>
+					<div class="blog-content">
+						<span class="blog-category">🏃 تدريب</span>
+						<div class="blog-date">25 فبراير 2026</div>
+						<h3 class="blog-title">تدريب الكلب على الطاعة</h3>
+						<p class="blog-excerpt">الطاعة الأساسية ليست فقط عن الانضباط، بل عن بناء ثقة وتواصل قوي بينك وبين كلبك. إليك النصائح الفعّالة للبدء...</p>
+						<div class="blog-meta">
+							<span>⏱️ 7 دقائق قراءة</span>
+							<span>👤 بقلم: محمد حسن</span>
+						</div>
+						<a href="#" class="read-more">اقرأ المزيد →</a>
+					</div>
+				</div>
+
+				<!-- Post 3 -->
+				<div class="blog-post">
+					<div class="blog-image" style="background-image: url('assets/img/blog-skincare.jpg'); background-size: cover; background-position: center;"> </div>
+					<div class="blog-content">
+						<span class="blog-category">🧘 رعاية</span>
+						<div class="blog-date">22 فبراير 2026</div>
+						<h3 class="blog-title">العناية بجلد كلبك</h3>
+						<p class="blog-excerpt">جلد صحي = كلب سعيد. تعرّف على كيفية العناية بجلد كلبك، معالجة الحكة، والحماية من الأمراض الجلدية الشائعة...</p>
+						<div class="blog-meta">
+							<span>⏱️ 6 دقائق قراءة</span>
+							<span>👤 بقلم: د. فاطمة محمود</span>
+						</div>
+						<a href="#" class="read-more">اقرأ المزيد →</a>
+					</div>
+				</div>
+
+				<!-- Post 4 -->
+				<div class="blog-post">
+					<div class="blog-image" style="background-image: url('assets/img/blog-celebration.jpg'); background-size: cover; background-position: center;"> </div>
+					<div class="blog-content">
+						<span class="blog-category">🎉 أخبار</span>
+						<div class="blog-date">20 فبراير 2026</div>
+						<h3 class="blog-title">احتفال يوم الكلب العالمي</h3>
+						<p class="blog-excerpt">احتفلنا مع كلابنا الرائعة بيوم الحب الدولي للحيوانات الأليفة! شاهد الصور والفيديوهات من الاحتفالية المميزة...</p>
+						<div class="blog-meta">
+							<span>⏱️ 3 دقائق قراءة</span>
+							<span>👤 بقلم: فريق لوفينغ هومز</span>
+						</div>
+						<a href="#" class="read-more">اقرأ المزيد →</a>
+					</div>
+				</div>
+
+				<!-- Post 5 -->
+				<div class="blog-post">
+					<div class="blog-image" style="background-image: url('assets/img/blog-travel-tips.jpg'); background-size: cover; background-position: center;"> </div>
+					<div class="blog-content">
+						<span class="blog-category">📝 دليل</span>
+						<div class="blog-date">18 فبراير 2026</div>
+						<h3 class="blog-title">نصائح للسفر مع كلبك</h3>
+						<p class="blog-excerpt">التخطيط الصحيح يجعل السفر مع كلبك تجربة ممتعة وآمنة. اكتشف قائمة التحقق الكاملة والنصائح الذهبية...</p>
+						<div class="blog-meta">
+							<span>⏱️ 8 دقائق قراءة</span>
+							<span>👤 بقلم: سارة علي</span>
+						</div>
+						<a href="#" class="read-more">اقرأ المزيد →</a>
+					</div>
+				</div>
+
+				<!-- Post 6 -->
+				<div class="blog-post">
+					<div class="blog-image" style="background-image: url('assets/img/blog-max-story.jpg'); background-size: cover; background-position: center;"> </div>
+					<div class="blog-content">
+						<span class="blog-category">💝 قصص</span>
+						<div class="blog-date">15 فبراير 2026</div>
+						<h3 class="blog-title">قصة الكلب الشجاع "ماكس"</h3>
+						<p class="blog-excerpt">كيف ساعد ماكس على تغيير حياة عائلة كاملة. قصة حقيقية عن الحب، الثقة، والشجاعة التي يمنحها الكلب لأصحابه...</p>
+						<div class="blog-meta">
+							<span>⏱️ 4 دقائق قراءة</span>
+							<span>👤 بقلم: أم ماكس</span>
+						</div>
+						<a href="#" class="read-more">اقرأ المزيد →</a>
+					</div>
+				</div>
+
+			</div>
+		</section>
+
+		<section class="container" style="padding: 4rem 0; background: var(--light); margin: 0 -20px; padding: 4rem 20px; text-align: center;">
+			<h2>اشترك في نشرتنا الإخبارية</h2>
+			<p style="margin-bottom: 2rem; color: #666;">تابع أحدث المقالات والنصائح والعروض الخاصة مباشرة إلى بريدك الإلكتروني.</p>
+			<form style="max-width: 500px; margin: 0 auto; display: flex; gap: 1rem;">
+				<input type="email" placeholder="أدخل بريدك الإلكتروني" required style="flex: 1; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-family: Tajawal;">
+				<button type="submit" class="btn primary" style="white-space: nowrap;">اشترك الآن</button>
+			</form>
+		</section>
+
+	</main>
+
+	<footer>
+		<div class="container footer-content">
+			<div>
+				<h4>🐾 عن لوفينغ هومز</h4>
+				<p>متخصصون في رعاية الكلاب بحب واحترافية.</p>
+			</div>
+			<div>
+				<h4>🔗 الروابط</h4>
+				<ul>
+					<li><a href="services.html">الخدمات</a></li>
+					<li><a href="blog.html">المدونة</a></li>
+					<li><a href="faq.html">الأسئلة الشائعة</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>📞 تواصل</h4>
+				<ul>
+					<li>☎️ +966-XX-XXXX-XXXX</li>
+					<li>📧 info@lovinghomes.sa</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2026 لوفينغ هومز</p>
+		</div>
+	</footer>
+
+	<script src="assets/js/scripts.js"></script>
+	<script>
+		(function(){
+			const btn = document.querySelector('.nav-toggle');
+			const nav = document.getElementById('main-nav');
+			if(btn) {
+				btn.addEventListener('click', ()=>{
+					const expanded = btn.getAttribute('aria-expanded') === 'true';
+					btn.setAttribute('aria-expanded', String(!expanded));
+					nav.classList.toggle('active');
+				});
+			}
+		})();
+	</script>
+
+	<!-- Discover Modal (shared) -->
+	<div id="discoverModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h2>استكشف المزيد</h2>
+				<button class="modal-close" onclick="closeDiscoverModal()">&times;</button>
+			</div>
+			<div class="modal-links">
+				<a href="gallery.html" class="modal-link">📸 المعرض - شاهد صور كلابنا السعيدة</a>
+				<a href="pet-profile.html" class="modal-link">🐕 ملف الكلب - أنشئ ملف شامل لحيوانك</a>
+				<a href="social.html" class="modal-link">📱 وسائل التواصل - تابعنا على جميع المنصات</a>
+				<a href="notifications.html" class="modal-link">📧 الإخطارات - تلقي تحديثات يومية</a>
+				<a href="faq.html" class="modal-link">❓ الأسئلة الشائعة - إجابات الأسئلة الهامة</a>
+				<a href="blog.html" class="modal-link">📝 المدونة - نصائح وحكايات مفيدة</a>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		function openDiscoverModal() {
+			document.getElementById('discoverModal').classList.add('active');
+		}
+
+		function closeDiscoverModal() {
+			document.getElementById('discoverModal').classList.remove('active');
+		}
+
+		window.onclick = function(event) {
+			const modal = document.getElementById('discoverModal');
+			if (event.target === modal) {
+				modal.classList.remove('active');
+			}
+		};
+	</script>
+</body>
+</html>
